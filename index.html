@@ -7,9 +7,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0f4c45" />
   <title>Lughat — Urdu Learning Studio</title>
-  <!-- Optional Tailwind CDN (gracefully degrades offline with built-in CSS tokens below) -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet" />
   <style>
+    /* =====================================================================
+       DESIGN TOKENS — Warm Editorial Theme
+       ===================================================================== */
     :root {
       --emerald-deep: #0f4c45;
       --emerald-dark: #093530;
@@ -23,12 +27,12 @@
       --muted: #64748b;
       --border: #e5e2da;
       --shadow-sm: 0 1px 3px rgba(15, 76, 69, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 6px 20px rgba(15, 76, 69, 0.09);
+      --shadow-md: 0 8px 24px rgba(15, 76, 69, 0.1);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-urdu-nastaliq: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Geeza Pro", serif;
-      --font-urdu-naskh: "Noto Naskh Arabic", "Geeza Pro", "Arial", system-ui, sans-serif;
+      --font-urdu-naskh: "Noto Naskh Arabic", "Geeza Pro", Arial, system-ui, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -54,15 +58,19 @@
       line-height: 1.75;
     }
 
-    /* Offline-safe layout helpers (in case Tailwind CDN is unreachable offline) */
+    /* Utility & Base Elements */
     .hidden { display: none !important; }
     .container-main { max-width: 1120px; margin: 0 auto; width: 100%; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       box-shadow: var(--shadow-sm);
     }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -82,6 +90,36 @@
     .btn-amber:hover { background: var(--amber-dark); }
     .btn-soft { background: var(--ivory); color: var(--ink); border-color: var(--border); }
     .btn-soft:hover { border-color: var(--emerald-deep); }
+
+    .field {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--ivory);
+      color: var(--ink);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .field:focus {
+      border-color: var(--emerald-deep);
+      box-shadow: 0 0 0 3px rgba(15, 76, 69, 0.12);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .badge-cat { background: #f1efe9; color: #475569; text-transform: uppercase; }
+    .badge-ar { background: var(--amber-soft); color: #8c5d12; border: 1px solid rgba(212, 154, 58, 0.35); }
+    .badge-em { background: var(--emerald-soft); color: var(--emerald-deep); }
 
     /* Header & Safe Areas */
     .app-header {
@@ -105,7 +143,7 @@
     .desktop-nav {
       display: none;
       background: var(--emerald-dark);
-      border-top: 1px solid rgba(255,255,255,0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
     .desktop-nav-inner {
       display: flex;
@@ -126,8 +164,8 @@
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      padding: 6px 4px calc(6px + var(--safe-bottom));
+      grid-template-columns: repeat(7, 1fr);
+      padding: 6px 2px calc(6px + var(--safe-bottom));
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
     }
     .bottom-tab {
@@ -150,19 +188,15 @@
       background: var(--emerald-soft);
     }
     .main-wrap {
-      padding: 16px 14px calc(88px + var(--safe-bottom));
+      padding: 16px 14px calc(92px + var(--safe-bottom));
     }
     @media (min-width: 768px) {
       .desktop-nav { display: block; }
       .bottom-nav { display: none; }
-      .main-wrap { padding: 24px 20px 48px; }
+      .main-wrap { padding: 24px 20px 56px; }
     }
 
-    /* Scrollbars */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Grids */
+    /* Responsive Grids */
     .grid-vocab {
       display: grid;
       grid-template-columns: 1fr;
@@ -176,20 +210,6 @@
     @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
     .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
-
-    /* Badges */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.02em;
-    }
-    .badge-cat { background: #f1efe9; color: #475569; text-transform: uppercase; }
-    .badge-ar { background: var(--amber-soft); color: #8c5d12; border: 1px solid rgba(212, 154, 58, 0.35); }
-    .badge-em { background: var(--emerald-soft); color: var(--emerald-deep); }
 
     /* Speaker Button & Pulse */
     .speak-btn {
@@ -218,32 +238,73 @@
       animation: speakPulse 1s infinite;
     }
 
-    /* 3D Flashcard */
-    .fc-scene { perspective: 1200px; height: 320px; cursor: pointer; }
+    /* Redesigned 3D Flashcards (iOS Safari backface-visibility fixed) */
+    .fc-scene {
+      perspective: 1400px;
+      -webkit-perspective: 1400px;
+      height: 380px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
     .fc-inner {
       position: relative;
       width: 100%;
       height: 100%;
       transform-style: preserve-3d;
-      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .fc-inner.is-flipped { transform: rotateY(180deg); }
+    .fc-inner.is-flipped {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
     .fc-face {
       position: absolute;
       inset: 0;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      border-radius: 24px;
+      border-radius: 26px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 28px;
+      padding: 26px 22px;
+      box-shadow: 0 18px 40px rgba(15, 76, 69, 0.14), 0 4px 12px rgba(0, 0, 0, 0.06);
     }
-    .fc-back { transform: rotateY(180deg); background: var(--emerald-deep); color: #fff; }
+    .fc-front {
+      background: linear-gradient(155deg, #ffffff 0%, #f8f6f2 66%, #e7f2f0 100%);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      transform: rotateY(0deg);
+      -webkit-transform: rotateY(0deg);
+    }
+    .fc-front::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(15, 76, 69, 0.45), rgba(212, 154, 58, 0.45), rgba(231, 242, 240, 0.95));
+      z-index: -1;
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+      background: linear-gradient(160deg, #0f4c45 0%, #093530 100%);
+      color: #fff;
+      border: 2px solid rgba(212, 154, 58, 0.4);
+    }
+    .fc-float-speak {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      z-index: 5;
+    }
 
-    /* Story Word Tokens & Floating Word Cloud */
+    /* Word Tokens & Floating Word Cloud */
     .story-word {
       display: inline-block;
       cursor: pointer;
@@ -256,10 +317,34 @@
       color: var(--emerald-deep);
       box-shadow: 0 0 0 1px rgba(212, 154, 58, 0.65);
     }
+    .vocab-ex-box {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-top: 4px;
+      text-align: left;
+    }
+    .fc-ex-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-top: 10px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+    }
+    .fc-ex-box .story-word:hover,
+    .fc-ex-box .story-word.is-active {
+      background: rgba(212, 154, 58, 0.3);
+      color: #fff;
+      box-shadow: 0 0 0 1px rgba(244, 193, 102, 0.75);
+    }
     #word-cloud {
       position: fixed;
       z-index: 80;
-      width: min(296px, calc(100vw - 24px));
+      width: min(300px, calc(100vw - 24px));
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -267,7 +352,11 @@
       padding: 14px;
       transition: opacity 0.15s ease, transform 0.15s ease;
     }
-    #word-cloud.cloud-hidden { opacity: 0; pointer-events: none; transform: translateY(6px) scale(0.97); }
+    #word-cloud.cloud-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px) scale(0.97);
+    }
     #word-cloud-arrow {
       position: absolute;
       width: 12px;
@@ -275,23 +364,32 @@
       background: #fff;
       transform: rotate(45deg);
     }
-    #word-cloud.arrow-bottom #word-cloud-arrow { bottom: -6px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    #word-cloud.arrow-top #word-cloud-arrow { top: -6px; border-left: 1px solid var(--border); border-top: 1px solid var(--border); }
+    #word-cloud.arrow-bottom #word-cloud-arrow {
+      bottom: -6px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    #word-cloud.arrow-top #word-cloud-arrow {
+      top: -6px;
+      border-left: 1px solid var(--border);
+      border-top: 1px solid var(--border);
+    }
 
-    /* Modals / Drawers */
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 90;
       background: rgba(9, 53, 48, 0.55);
       backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
     .modal-panel {
-      width: min(460px, 100%);
+      width: min(470px, 100%);
       max-height: calc(100vh - 48px);
       overflow-y: auto;
       background: #fff;
@@ -301,24 +399,10 @@
       padding: 20px;
     }
 
-    /* Inputs */
-    .field {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--ivory);
-      color: var(--ink);
-      font-size: 14px;
-      font-family: inherit;
-      outline: none;
-    }
-    .field:focus { border-color: var(--emerald-deep); box-shadow: 0 0 0 3px rgba(15, 76, 69, 0.12); }
-
     /* Toast */
     #toast {
       position: fixed;
-      bottom: calc(82px + var(--safe-bottom));
+      bottom: calc(86px + var(--safe-bottom));
       left: 50%;
       transform: translateX(-50%);
       z-index: 100;
@@ -338,9 +422,7 @@
 </head>
 <body data-script="nastaliq">
 
-  <!-- ================================================= -->
-  <!-- HEADER                                            -->
-  <!-- ================================================= -->
+  <!-- HEADER -->
   <header class="app-header">
     <div class="header-inner">
       <div style="display:flex;align-items:center;gap:10px;min-width:0;">
@@ -349,12 +431,11 @@
         </div>
         <div style="min-width:0;">
           <div style="font-weight:800;font-size:17px;line-height:1.1;letter-spacing:-0.02em;">Lughat</div>
-          <div style="font-size:10px;color:rgba(231,242,240,0.82);white-space:nowrap;">Urdu Studio · Offline</div>
+          <div style="font-size:10px;color:rgba(231,242,240,0.82);white-space:nowrap;">Urdu Learning Studio</div>
         </div>
       </div>
 
       <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-        <!-- Progress Pill -->
         <div style="display:flex;align-items:center;gap:5px;background:rgba(9,53,48,0.8);border:1px solid rgba(255,255,255,0.12);padding:5px 10px;border-radius:10px;font-size:11px;font-weight:700;">
           <span style="color:#f4c166;">✓</span>
           <span id="hdr-learned">0</span>
@@ -363,40 +444,31 @@
           <span id="hdr-streak">0</span>
         </div>
 
-        <!-- Script Toggle -->
         <div style="display:inline-flex;background:rgba(9,53,48,0.9);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:2px;">
           <button id="toggle-nastaliq" type="button" class="btn" style="padding:4px 8px;font-size:11px;border-radius:8px;">Nastaliq</button>
           <button id="toggle-naskh" type="button" class="btn" style="padding:4px 8px;font-size:11px;border-radius:8px;">Naskh</button>
         </div>
 
-        <!-- Audio & Voice Drawer Trigger -->
-        <button id="open-audio-modal" type="button" class="btn" aria-label="Audio and Voice Settings" title="Audio & Voice" style="width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.12);color:#fff;padding:0;">
+        <button id="open-audio-modal" type="button" class="btn" aria-label="Audio, Voice and Progress Settings" title="Audio & Voice Settings" style="width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.12);color:#fff;padding:0;">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-        </button>
-
-        <!-- Data Settings Modal Trigger -->
-        <button id="open-data-modal" type="button" class="btn" aria-label="Settings and Backup" title="Settings & Data" style="width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.12);color:#fff;padding:0;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Desktop Top Tabs -->
     <nav class="desktop-nav" aria-label="Primary">
       <div class="desktop-nav-inner no-scrollbar">
         <button type="button" data-tab="vocab" class="nav-tab btn" style="padding:7px 14px;font-size:13px;">Vocabulary</button>
-        <button type="button" data-tab="stories" class="nav-tab btn" style="padding:7px 14px;font-size:13px;">Stories</button>
-        <button type="button" data-tab="essentials" class="nav-tab btn" style="padding:7px 14px;font-size:13px;">Essentials</button>
         <button type="button" data-tab="script" class="nav-tab btn" style="padding:7px 14px;font-size:13px;">Script</button>
         <button type="button" data-tab="grammar" class="nav-tab btn" style="padding:7px 14px;font-size:13px;">Grammar</button>
+        <button type="button" data-tab="essentials" class="nav-tab btn" style="padding:7px 14px;font-size:13px;">Essentials</button>
+        <button type="button" data-tab="dictionary" class="nav-tab btn" style="padding:7px 14px;font-size:13px;">Dictionary</button>
+        <button type="button" data-tab="stories" class="nav-tab btn" style="padding:7px 14px;font-size:13px;">Stories</button>
         <button type="button" data-tab="quiz" class="nav-tab btn" style="padding:7px 14px;font-size:13px;">Quiz</button>
       </div>
     </nav>
   </header>
 
-  <!-- ================================================= -->
-  <!-- MAIN CONTENT                                      -->
-  <!-- ================================================= -->
+  <!-- MAIN CONTENT -->
   <main class="container-main main-wrap">
 
     <!-- 1. VOCABULARY HUB -->
@@ -405,7 +477,7 @@
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
           <div>
             <h1 style="margin:0;font-size:22px;font-weight:800;">Vocabulary Hub</h1>
-            <p style="margin:2px 0 0;font-size:13px;color:var(--muted);"><span id="vocab-total-label">132</span> curated Urdu words · Arabic cognates highlighted</p>
+            <p style="margin:2px 0 0;font-size:13px;color:var(--muted);"><span id="vocab-total-label">132</span> curated Urdu words · Arabic cognates &amp; tappable examples</p>
           </div>
           <div style="display:inline-flex;background:#f1efe9;padding:3px;border-radius:12px;border:1px solid var(--border);">
             <button id="view-grid-btn" type="button" class="btn" style="padding:6px 12px;font-size:12px;border-radius:9px;">Grid</button>
@@ -413,10 +485,9 @@
           </div>
         </div>
 
-        <!-- Progress bar -->
         <div style="margin-bottom:12px;">
           <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px;">
-            <span>Mastery Progress</span>
+            <span>Mastery Progress (<span id="vocab-saved-count">0</span> saved)</span>
             <span id="vocab-progress-text">0 / 132 (0%)</span>
           </div>
           <div style="height:8px;background:#ece9e1;border-radius:999px;overflow:hidden;">
@@ -424,7 +495,6 @@
           </div>
         </div>
 
-        <!-- Search + Filter -->
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <input id="vocab-search" class="field" type="search" placeholder="Search English, Urdu, Roman Urdu, or Arabic..." style="flex:1;min-width:200px;" />
           <select id="vocab-status" class="field" style="width:auto;min-width:140px;font-weight:600;">
@@ -435,11 +505,10 @@
           </select>
         </div>
 
-        <!-- Category Pills -->
         <div id="vocab-cats" class="no-scrollbar" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;"></div>
       </div>
 
-      <!-- Grid -->
+      <!-- Grid View -->
       <div id="vocab-grid-wrap">
         <div id="vocab-grid" class="grid-vocab"></div>
         <div id="vocab-empty" class="card hidden" style="padding:36px;text-align:center;color:var(--muted);font-size:14px;">
@@ -447,90 +516,61 @@
         </div>
       </div>
 
-      <!-- 3D Flashcards -->
+      <!-- Redesigned 3D Flashcards View -->
       <div id="vocab-flash-wrap" class="hidden" style="max-width:460px;margin:0 auto;">
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:10px;">
-          <span id="fc-deck-name">All Words</span>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <select id="fc-filter" class="field" style="width:auto;padding:6px 10px;font-size:12px;font-weight:700;">
+              <option value="all">Deck: All Words</option>
+              <option value="current">Deck: Current Filter</option>
+              <option value="saved">Deck: Saved (★)</option>
+              <option value="unlearned">Deck: Unlearned</option>
+            </select>
+            <button id="fc-shuffle" type="button" class="btn btn-soft" style="padding:6px 10px;font-size:12px;">⇄ Shuffle</button>
+          </div>
           <span id="fc-counter" class="badge badge-cat">1 / 132</span>
         </div>
+
+        <div style="height:6px;background:#ece9e1;border-radius:999px;overflow:hidden;margin-bottom:14px;">
+          <div id="fc-progress-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#0f4c45,#d49a3a);transition:width 0.25s ease;"></div>
+        </div>
+
         <div id="fc-flip-area" class="fc-scene">
           <div id="fc-inner" class="fc-inner">
-            <div class="fc-face card">
-              <span id="fc-cat" class="badge badge-em" style="margin-bottom:10px;"></span>
-              <div id="fc-ur" class="urdu-text" style="font-size:44px;color:var(--ink);"></div>
-              <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
-                <span id="fc-tr" style="font-size:16px;font-weight:700;color:var(--amber-warm);"></span>
-                <button id="fc-speak-btn" type="button" class="speak-btn" aria-label="Pronounce word"></button>
+            <div class="fc-face fc-front">
+              <button id="fc-speak-btn" type="button" class="speak-btn fc-float-speak" aria-label="Pronounce word"></button>
+              <div style="display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:14px;">
+                <span id="fc-cat" class="badge badge-em"></span>
+                <span id="fc-ar-front" class="badge badge-ar hidden"></span>
               </div>
-              <span style="font-size:11px;color:var(--muted);margin-top:18px;">Tap card to flip</span>
+              <div id="fc-ur" class="urdu-text" style="font-size:50px;color:var(--emerald-deep);padding:6px 0;"></div>
+              <div id="fc-tr" style="font-size:17px;font-weight:700;color:var(--amber-warm);margin-top:8px;"></div>
+              <span style="font-size:11px;color:var(--muted);margin-top:20px;font-weight:600;">Tap card to reveal meaning</span>
             </div>
             <div class="fc-face fc-back">
-              <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#b8ddd7;">English Meaning</span>
-              <div id="fc-en" style="font-size:28px;font-weight:800;margin-top:8px;"></div>
-              <span id="fc-ar" class="badge hidden" style="margin-top:12px;background:rgba(212,154,58,0.22);color:#ffd27d;border:1px solid rgba(212,154,58,0.45);font-size:12px;padding:5px 12px;"></span>
-              <span style="font-size:11px;color:rgba(255,255,255,0.65);margin-top:20px;">Tap to flip back</span>
+              <span style="font-size:10px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#b8ddd7;">English Meaning</span>
+              <div id="fc-en" style="font-size:28px;font-weight:800;margin-top:8px;line-height:1.2;"></div>
+              <span id="fc-ar-back" class="badge hidden" style="margin-top:10px;background:rgba(212,154,58,0.22);color:#ffd27d;border:1px solid rgba(212,154,58,0.45);font-size:11px;padding:4px 10px;"></span>
+              <div id="fc-back-ur" class="urdu-text" style="font-size:24px;color:rgba(255,255,255,0.88);margin-top:10px;"></div>
+              <div id="fc-ex-container" class="fc-ex-box hidden"></div>
+              <span style="font-size:10px;color:rgba(255,255,255,0.62);margin-top:10px;">Tap background to flip back</span>
             </div>
           </div>
         </div>
-        <div style="display:flex;gap:8px;margin-top:14px;">
-          <button id="fc-prev" type="button" class="btn btn-soft" style="padding:11px 16px;">← Prev</button>
-          <button id="fc-learn" type="button" class="btn btn-amber" style="flex:1;padding:11px 16px;">Mark Learned</button>
-          <button id="fc-next" type="button" class="btn btn-soft" style="padding:11px 16px;">Next →</button>
+
+        <div style="display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px;margin-top:16px;align-items:center;">
+          <button id="fc-prev" type="button" class="btn btn-soft" aria-label="Previous card" style="width:44px;height:44px;padding:0;font-size:18px;">←</button>
+          <button id="fc-still" type="button" class="btn btn-soft" style="height:44px;font-size:12px;">Still Learning</button>
+          <button id="fc-learn" type="button" class="btn btn-primary" style="height:44px;font-size:12px;">✓ Got It</button>
+          <button id="fc-next" type="button" class="btn btn-soft" aria-label="Next card" style="width:44px;height:44px;padding:0;font-size:18px;">→</button>
         </div>
       </div>
     </section>
 
-    <!-- 2. READ STORIES ONLY -->
-    <section id="tab-stories" class="tab-panel hidden">
-      <div class="card" style="padding:18px;margin-bottom:14px;">
-        <h2 style="margin:0;font-size:22px;font-weight:800;">Read Stories</h2>
-        <p style="margin:3px 0 0;font-size:13px;color:var(--muted);">No full translation shown. Tap any Urdu or Roman Urdu word for an instant floating translation cloud with audio.</p>
-      </div>
-
-      <div id="story-picker" class="no-scrollbar" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;"></div>
-
-      <div class="card" style="padding:20px;">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:16px;">
-          <div>
-            <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">
-              <span id="story-level" class="badge badge-ar">Beginner</span>
-              <span id="story-time" class="badge badge-cat">2 min read</span>
-            </div>
-            <h3 id="story-title" style="margin:0;font-size:20px;font-weight:800;"></h3>
-          </div>
-          <div style="display:inline-flex;background:#f1efe9;padding:3px;border-radius:11px;border:1px solid var(--border);">
-            <button type="button" data-sview="urdu" class="story-view-btn btn" style="padding:5px 10px;font-size:11px;border-radius:8px;">Urdu</button>
-            <button type="button" data-sview="roman" class="story-view-btn btn" style="padding:5px 10px;font-size:11px;border-radius:8px;">Roman</button>
-            <button type="button" data-sview="both" class="story-view-btn btn" style="padding:5px 10px;font-size:11px;border-radius:8px;">Both</button>
-          </div>
-        </div>
-        <div id="story-content" style="display:flex;flex-direction:column;gap:16px;"></div>
-      </div>
-    </section>
-
-    <!-- 3. ESSENTIALS & REAL DIALOGUES -->
-    <section id="tab-essentials" class="tab-panel hidden">
-      <div class="card" style="padding:18px;margin-bottom:14px;">
-        <h2 style="margin:0;font-size:22px;font-weight:800;">Essentials & Dialogues</h2>
-        <p style="margin:3px 0 0;font-size:13px;color:var(--muted);">24 everyday phrases grouped by situation plus 3 real-life dialogues with line-by-line audio.</p>
-      </div>
-
-      <div id="phrase-group-pills" class="no-scrollbar" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;"></div>
-      <div id="phrases-grid" class="grid-3" style="margin-bottom:20px;"></div>
-
-      <div class="card" style="padding:18px;">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
-          <h3 style="margin:0;font-size:17px;font-weight:800;">Real Dialogues</h3>
-          <div id="dialogue-tabs" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
-        </div>
-        <div id="dialogue-lines" style="display:flex;flex-direction:column;gap:10px;"></div>
-      </div>
-    </section>
-
-    <!-- 4. SCRIPT & ALPHABET -->
+    <!-- 2. SCRIPT & ALPHABET -->
     <section id="tab-script" class="tab-panel hidden">
       <div class="card" style="padding:18px;margin-bottom:14px;">
-        <h2 style="margin:0;font-size:22px;font-weight:800;">Script & Alphabet</h2>
+        <h2 style="margin:0;font-size:22px;font-weight:800;">Script &amp; Alphabet</h2>
         <p style="margin:3px 0 0;font-size:13px;color:var(--muted);">Master the 7 extra Urdu letters not in Arabic, then tap any letter in the full alphabet to hear an example.</p>
       </div>
 
@@ -546,10 +586,10 @@
       </div>
     </section>
 
-    <!-- 5. GRAMMAR & SOV SENTENCE BUILDER -->
+    <!-- 3. GRAMMAR & SOV SENTENCE BUILDER -->
     <section id="tab-grammar" class="tab-panel hidden">
       <div class="card" style="padding:18px;margin-bottom:14px;">
-        <h2 style="margin:0;font-size:22px;font-weight:800;">Grammar & SOV Sentence Builder</h2>
+        <h2 style="margin:0;font-size:22px;font-weight:800;">Grammar &amp; SOV Sentence Builder</h2>
         <p style="margin:3px 0 0;font-size:13px;color:var(--muted);">Urdu uses <strong>Subject – Object – Verb (S–O–V)</strong> order. Postpositions (in, on, from, to) come <em>after</em> the noun.</p>
       </div>
 
@@ -579,7 +619,6 @@
         <button id="b-random-btn" type="button" class="btn" style="margin-top:14px;padding:8px 16px;font-size:12px;background:rgba(255,255,255,0.16);color:#fff;">Randomize Sentence</button>
       </div>
 
-      <!-- Postpositions & Gender Quick Guide -->
       <div class="grid-2">
         <div class="card" style="padding:16px;">
           <h3 style="margin:0 0 10px;font-size:14px;font-weight:800;">Key Postpositions</h3>
@@ -602,7 +641,73 @@
       </div>
     </section>
 
-    <!-- 6. QUIZ ARENA -->
+    <!-- 4. ESSENTIALS & REAL DIALOGUES -->
+    <section id="tab-essentials" class="tab-panel hidden">
+      <div class="card" style="padding:18px;margin-bottom:14px;">
+        <h2 style="margin:0;font-size:22px;font-weight:800;">Essentials &amp; Dialogues</h2>
+        <p style="margin:3px 0 0;font-size:13px;color:var(--muted);">24 everyday phrases grouped by situation plus 3 real-life dialogues with line-by-line audio.</p>
+      </div>
+
+      <div id="phrase-group-pills" class="no-scrollbar" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;"></div>
+      <div id="phrases-grid" class="grid-3" style="margin-bottom:20px;"></div>
+
+      <div class="card" style="padding:18px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+          <h3 style="margin:0;font-size:17px;font-weight:800;">Real Dialogues</h3>
+          <div id="dialogue-tabs" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+        </div>
+        <div id="dialogue-lines" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </section>
+
+    <!-- 5. DICTIONARY -->
+    <section id="tab-dictionary" class="tab-panel hidden">
+      <div class="card" style="padding:18px;margin-bottom:14px;">
+        <h2 style="margin:0;font-size:22px;font-weight:800;">Urdu Dictionary</h2>
+        <p style="margin:3px 0 12px;font-size:13px;color:var(--muted);">Instant offline search across 200+ built-in Urdu words, plus optional live online lookup via MyMemory.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <input id="dict-search" class="field" type="search" placeholder="Search Urdu script, Roman Urdu, or English..." style="flex:1;min-width:200px;" />
+          <button id="dict-online-btn" type="button" class="btn btn-amber" style="padding:10px 16px;font-size:13px;white-space:nowrap;">Online Lookup</button>
+        </div>
+        <div id="dict-status" style="font-size:11px;font-weight:600;color:var(--muted);margin-top:8px;">Ready — showing built-in dictionary (Local).</div>
+      </div>
+
+      <div id="dict-online-result" class="hidden" style="margin-bottom:14px;"></div>
+      <div id="dict-results" class="grid-vocab"></div>
+      <div id="dict-empty" class="card hidden" style="padding:28px;text-align:center;color:var(--muted);font-size:13px;">
+        No offline match found. Tap <strong>Online Lookup</strong> above to search live definitions.
+      </div>
+    </section>
+
+    <!-- 6. STORIES (READ-ONLY) -->
+    <section id="tab-stories" class="tab-panel hidden">
+      <div class="card" style="padding:18px;margin-bottom:14px;">
+        <h2 style="margin:0;font-size:22px;font-weight:800;">Read Stories</h2>
+        <p style="margin:3px 0 0;font-size:13px;color:var(--muted);">Tap any Urdu or Roman Urdu word for an instant floating translation cloud with audio and Save to Vocab.</p>
+      </div>
+
+      <div id="story-picker" class="no-scrollbar" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;"></div>
+
+      <div class="card" style="padding:20px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:16px;">
+          <div>
+            <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">
+              <span id="story-level" class="badge badge-ar">Beginner</span>
+              <span id="story-time" class="badge badge-cat">2 min read</span>
+            </div>
+            <h3 id="story-title" style="margin:0;font-size:20px;font-weight:800;"></h3>
+          </div>
+          <div style="display:inline-flex;background:#f1efe9;padding:3px;border-radius:11px;border:1px solid var(--border);">
+            <button type="button" data-sview="urdu" class="story-view-btn btn" style="padding:5px 10px;font-size:11px;border-radius:8px;">Urdu</button>
+            <button type="button" data-sview="roman" class="story-view-btn btn" style="padding:5px 10px;font-size:11px;border-radius:8px;">Roman</button>
+            <button type="button" data-sview="both" class="story-view-btn btn" style="padding:5px 10px;font-size:11px;border-radius:8px;">Both</button>
+          </div>
+        </div>
+        <div id="story-content" style="display:flex;flex-direction:column;gap:16px;"></div>
+      </div>
+    </section>
+
+    <!-- 7. QUIZ ARENA -->
     <section id="tab-quiz" class="tab-panel hidden">
       <div class="card" style="padding:18px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
         <div>
@@ -645,51 +750,49 @@
 
   </main>
 
-  <!-- ================================================= -->
-  <!-- MOBILE FIXED BOTTOM TAB BAR                       -->
-  <!-- ================================================= -->
+  <!-- MOBILE FIXED BOTTOM TAB BAR -->
   <nav class="bottom-nav" aria-label="Mobile navigation">
     <button type="button" data-tab="vocab" class="bottom-tab active">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       <span>Vocab</span>
     </button>
-    <button type="button" data-tab="stories" class="bottom-tab">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      <span>Stories</span>
-    </button>
-    <button type="button" data-tab="essentials" class="bottom-tab">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      <span>Phrases</span>
-    </button>
     <button type="button" data-tab="script" class="bottom-tab">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
       <span>Script</span>
     </button>
     <button type="button" data-tab="grammar" class="bottom-tab">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
       <span>Grammar</span>
     </button>
+    <button type="button" data-tab="essentials" class="bottom-tab">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Phrases</span>
+    </button>
+    <button type="button" data-tab="dictionary" class="bottom-tab">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Dict</span>
+    </button>
+    <button type="button" data-tab="stories" class="bottom-tab">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Stories</span>
+    </button>
     <button type="button" data-tab="quiz" class="bottom-tab">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       <span>Quiz</span>
     </button>
   </nav>
 
-  <!-- ================================================= -->
-  <!-- FLOATING WORD CLOUD TOOLTIP                       -->
-  <!-- ================================================= -->
+  <!-- FLOATING WORD CLOUD TOOLTIP -->
   <div id="word-cloud" class="cloud-hidden arrow-bottom" role="dialog" aria-label="Word translation">
     <div id="word-cloud-arrow"></div>
     <div id="word-cloud-body"></div>
   </div>
 
-  <!-- ================================================= -->
-  <!-- AUDIO & VOICE SETTINGS MODAL                      -->
-  <!-- ================================================= -->
-  <div id="audio-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Audio and Voice Settings">
+  <!-- AUDIO, VOICE & PROGRESS SETTINGS MODAL -->
+  <div id="audio-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Audio, Voice and Progress Settings">
     <div class="modal-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h3 style="margin:0;font-size:18px;font-weight:800;">Audio & Voice Settings</h3>
+        <h3 style="margin:0;font-size:18px;font-weight:800;">Audio, Voice &amp; Data</h3>
         <button id="close-audio-modal" type="button" class="btn btn-soft" style="width:32px;height:32px;padding:0;border-radius:10px;">×</button>
       </div>
 
@@ -705,10 +808,12 @@
 
         <div>
           <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;">Pronunciation Mode</label>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-            <button id="pmode-urdu" type="button" class="btn" style="padding:9px;font-size:12px;">Urdu Script</button>
-            <button id="pmode-roman" type="button" class="btn" style="padding:9px;font-size:12px;">Roman Urdu</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+            <button id="pmode-auto" type="button" class="btn" style="padding:8px 6px;font-size:11px;">Auto (iOS Hindi)</button>
+            <button id="pmode-urdu" type="button" class="btn" style="padding:8px 6px;font-size:11px;">Urdu Script</button>
+            <button id="pmode-roman" type="button" class="btn" style="padding:8px 6px;font-size:11px;">Roman Urdu</button>
           </div>
+          <div style="font-size:10px;color:var(--muted);margin-top:5px;"><strong>Auto</strong> converts Urdu script into Devanagari phonetics when a Hindi (hi-IN) voice is active.</div>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -727,32 +832,24 @@
         </div>
 
         <button id="test-voice-btn" type="button" class="btn btn-amber" style="padding:11px;font-size:13px;">
-          Test Voice (السلام علیکم)
+          Test Audio (السلام علیکم)
         </button>
 
         <div style="font-size:11px;color:var(--muted);background:var(--ivory);padding:10px 12px;border-radius:10px;border:1px solid var(--border);line-height:1.45;">
-          iOS Tip: <strong>Settings &gt; Accessibility &gt; Spoken Content &gt; Voices &gt; Urdu &gt; Download Urdu voice</strong>.
+          iOS Tip: Download <strong>Hindi</strong> (e.g., Lekha) or <strong>Urdu</strong> under <strong>Settings &gt; Accessibility &gt; Spoken Content &gt; Voices</strong>.
         </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- ================================================= -->
-  <!-- DATA & BACKUP SETTINGS MODAL                      -->
-  <!-- ================================================= -->
-  <div id="data-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Progress and Data Settings">
-    <div class="modal-panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h3 style="margin:0;font-size:18px;font-weight:800;">Progress & Backup</h3>
-        <button id="close-data-modal" type="button" class="btn btn-soft" style="width:32px;height:32px;padding:0;border-radius:10px;">×</button>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <button id="export-btn" type="button" class="btn btn-primary" style="padding:11px;font-size:13px;">Export Progress (JSON)</button>
-        <label class="btn btn-soft" style="padding:11px;font-size:13px;cursor:pointer;">
-          Import Progress (JSON)
-          <input id="import-input" type="file" accept=".json,application/json" style="display:none;" />
-        </label>
-        <button id="reset-btn" type="button" class="btn" style="padding:11px;font-size:13px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;">Reset All Progress</button>
+        <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
+
+        <div style="font-size:12px;font-weight:800;color:var(--ink);">Progress Backup</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button id="export-btn" type="button" class="btn btn-primary" style="padding:10px;font-size:12px;">Export Progress (JSON)</button>
+          <label class="btn btn-soft" style="padding:10px;font-size:12px;cursor:pointer;">
+            Import Progress (JSON)
+            <input id="import-input" type="file" accept=".json,application/json" style="display:none;" />
+          </label>
+          <button id="reset-btn" type="button" class="btn" style="padding:10px;font-size:12px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;">Reset All Progress</button>
+        </div>
       </div>
     </div>
   </div>
@@ -760,222 +857,88 @@
   <!-- Toast -->
   <div id="toast" class="hidden"></div>
 
-  <!-- ================================================= -->
-  <!-- APPLICATION SCRIPT (100% OFFLINE & iOS SAFE)      -->
-  <!-- ================================================= -->
+  <!-- APPLICATION SCRIPT -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       'use strict';
 
-      const STORE_KEY = 'lughat_studio_prod_v1';
+      const STORE_KEY = 'lughat_studio_v3';
       const SPEAKER_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
 
       // -------------------------------------------------------------------
-      // SAFE STORAGE & HELPERS
+      // HELPERS: SAFE STORAGE, ESCAPING, TOAST, PHONETICS
       // -------------------------------------------------------------------
-      function safeLoad() {
+      function safeGet(key) {
         try {
-          const raw = window.localStorage.getItem(STORE_KEY);
+          const raw = window.localStorage.getItem(key);
           return raw ? JSON.parse(raw) : {};
         } catch (e) {
           return {};
         }
       }
-      function safeSave(obj) {
+
+      function safeSet(key, val) {
         try {
-          window.localStorage.setItem(STORE_KEY, JSON.stringify(obj));
-        } catch (e) {
-          // Ignore quota or WKWebView storage restriction
-        }
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
       }
+
       function esc(str) {
         return String(str == null ? '' : str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function norm(str) {
+        return String(str || '').replace(/[.,!؟،۔"'()\-:;]+/g, '').trim().toLowerCase();
       }
 
       let toastTimer = null;
       function toast(msg) {
         const el = document.getElementById('toast');
+        if (!el) return;
         el.textContent = msg;
         el.classList.remove('hidden');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
       }
 
-      // -------------------------------------------------------------------
-      // AUDIO MANAGER (100% window.speechSynthesis, iOS/iHost WKWebView safe)
-      // -------------------------------------------------------------------
-      const AudioManager = {
-        supported: typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined',
-        voices: [],
-        primed: false,
-        activeBtn: null,
-        retryCount: 0,
-        retryTimer: null,
-
-        init() {
-          if (!this.supported) {
-            this.updateStatusUI();
-            return;
-          }
-          this.loadVoices();
-          try {
-            window.speechSynthesis.onvoiceschanged = () => {
-              this.loadVoices();
-              this.populateVoiceSelect();
-              this.updateStatusUI();
-            };
-          } catch (e) {}
-
-          // Periodic retry up to 3s for iOS WKWebView async voice loading
-          this.retryTimer = setInterval(() => {
-            this.retryCount += 1;
-            this.loadVoices();
-            if (this.voices.length > 0 || this.retryCount >= 6) {
-              clearInterval(this.retryTimer);
-              this.populateVoiceSelect();
-              this.updateStatusUI();
-            }
-          }, 500);
-
-          // Silent unlock on first user tap anywhere
-          const unlock = () => {
-            this.prime();
-            document.removeEventListener('touchstart', unlock, true);
-            document.removeEventListener('click', unlock, true);
-          };
-          document.addEventListener('touchstart', unlock, true);
-          document.addEventListener('click', unlock, true);
-        },
-
-        prime() {
-          if (!this.supported || this.primed) return;
-          this.primed = true;
-          try {
-            const silent = new SpeechSynthesisUtterance('');
-            silent.volume = 0;
-            window.speechSynthesis.speak(silent);
-            window.speechSynthesis.cancel();
-          } catch (e) {}
-        },
-
-        loadVoices() {
-          if (!this.supported) return;
-          try {
-            const list = window.speechSynthesis.getVoices() || [];
-            if (list.length) this.voices = list;
-          } catch (e) {}
-        },
-
-        pickVoice() {
-          if (!this.voices.length) return null;
-          if (state.audio.voiceURI) {
-            const manual = this.voices.find(v => v.voiceURI === state.audio.voiceURI);
-            if (manual) return manual;
-          }
-          return (
-            this.voices.find(v => /^ur[-_]pk/i.test(v.lang)) ||
-            this.voices.find(v => /^ur[-_]in/i.test(v.lang)) ||
-            this.voices.find(v => /^ur/i.test(v.lang)) ||
-            this.voices.find(v => /^hi[-_]in/i.test(v.lang)) ||
-            this.voices.find(v => /^ar/i.test(v.lang)) ||
-            this.voices[0]
-          );
-        },
-
-        clearBtn() {
-          if (this.activeBtn) {
-            this.activeBtn.classList.remove('speaking');
-            this.activeBtn = null;
-          }
-        },
-
-        speak(urText, romanText, btnEl) {
-          if (!this.supported) {
-            toast('Speech synthesis not supported on this device.');
-            return;
-          }
-          this.prime();
-          this.loadVoices();
-
-          const mode = state.audio.mode;
-          const voice = this.pickVoice();
-          const hasUrduVoice = voice && /^ur|^hi/i.test(voice.lang);
-
-          let text = mode === 'roman' ? (romanText || urText) : (urText || romanText);
-          if (mode === 'urdu' && !hasUrduVoice && romanText) {
-            text = romanText;
-          }
-          if (!text) return;
-
-          try {
-            window.speechSynthesis.cancel();
-            this.clearBtn();
-            const utter = new SpeechSynthesisUtterance(String(text));
-            if (voice) {
-              utter.voice = voice;
-              utter.lang = voice.lang;
-            } else {
-              utter.lang = hasUrduVoice ? 'ur-PK' : 'en-US';
-            }
-            utter.rate = state.audio.rate || 0.85;
-            utter.pitch = state.audio.pitch || 1.0;
-
-            if (btnEl) {
-              this.activeBtn = btnEl;
-              btnEl.classList.add('speaking');
-            }
-            utter.onend = () => this.clearBtn();
-            utter.onerror = () => {
-              this.clearBtn();
-              toast('Voice unavailable. Check Audio & Voice settings.');
-            };
-            window.speechSynthesis.speak(utter);
-          } catch (e) {
-            this.clearBtn();
-            toast('Could not play voice.');
-          }
-        },
-
-        populateVoiceSelect() {
-          const sel = document.getElementById('voice-select');
-          if (!sel) return;
-          if (!this.voices.length) {
-            sel.innerHTML = '<option value="">No device voices exposed yet</option>';
-            return;
-          }
-          const opts = ['<option value="">Auto (Best Urdu / Hindi match)</option>'];
-          this.voices.forEach(v => {
-            const selected = state.audio.voiceURI === v.voiceURI ? 'selected' : '';
-            opts.push(`<option value="${esc(v.voiceURI)}" ${selected}>${esc(v.name)} (${esc(v.lang)})</option>`);
-          });
-          sel.innerHTML = opts.join('');
-        },
-
-        updateStatusUI() {
-          const box = document.getElementById('audio-status-box');
-          if (!box) return;
-          if (!this.supported) {
-            box.style.background = '#fef2f2';
-            box.style.color = '#991b1b';
-            box.textContent = 'speechSynthesis is not supported in this browser.';
-            return;
-          }
-          const urduCount = this.voices.filter(v => /^ur/i.test(v.lang)).length;
-          box.style.background = urduCount > 0 ? '#e7f2f0' : '#fbf2e2';
-          box.style.color = urduCount > 0 ? '#0f4c45' : '#8c5d12';
-          box.textContent = `Speech ready · ${this.voices.length} voice(s) detected (${urduCount} Urdu).`;
-        }
+      const UR_TO_DEV = {
+        'ا':'ा','آ':'आ','ب':'ब','پ':'प','ت':'त','ٹ':'ट','ث':'स','ج':'ज','چ':'च',
+        'ح':'ह','خ':'ख','د':'द','ڈ':'ड','ذ':'ज़','ر':'र','ڑ':'ड़','ز':'ज़','ژ':'झ़',
+        'س':'स','ش':'श','ص':'स','ض':'ज़','ط':'त','ظ':'ज़','ع':'अ','غ':'ग़','ف':'फ़',
+        'ق':'क़','ک':'क','گ':'ग','ل':'ल','م':'म','ن':'न','ں':'ं','و':'ो','ہ':'ह',
+        'ھ':'ह','ء':'','ی':'ी','ے':'े','ۃ':'त','۔':'.','،':',','؟':'?'
       };
+
+      function urduToDevanagari(text) {
+        if (!text) return '';
+        let out = '';
+        const src = String(text)
+          .replace(/السلام علیکم/g, 'अस्सलाम ओ अलैकुम')
+          .replace(/وعلیکم السلام/g, 'व अलैकुम अस्सलाम')
+          .replace(/شکریہ/g, 'शुक्रिया')
+          .replace(/خدا حافظ/g, 'ख़ुदा हाफ़िज़');
+        for (let i = 0; i < src.length; i++) {
+          const ch = src[i];
+          if (ch === 'ا' && (i === 0 || src[i - 1] === ' ')) {
+            out += 'अ';
+          } else if (UR_TO_DEV[ch] !== undefined) {
+            out += UR_TO_DEV[ch];
+          } else {
+            out += ch;
+          }
+        }
+        return out.trim();
+      }
 
       // -------------------------------------------------------------------
       // DATA: 132 CURATED URDU WORDS
       // -------------------------------------------------------------------
       const VOCAB = [
-        // Everyday (16)
         { id: 'v1', cat: 'Everyday', ur: 'سلام', tr: 'salām', en: 'peace / hello', ar: 'سلام' },
         { id: 'v2', cat: 'Everyday', ur: 'شکریہ', tr: 'shukriya', en: 'thank you', ar: 'شكراً' },
         { id: 'v3', cat: 'Everyday', ur: 'معاف', tr: 'muāf', en: 'forgive / excuse', ar: 'عفو' },
@@ -992,7 +955,6 @@
         { id: 'v14', cat: 'Everyday', ur: 'کھڑکی', tr: 'khiṛkī', en: 'window', ar: '' },
         { id: 'v15', cat: 'Everyday', ur: 'چابی', tr: 'chābī', en: 'key', ar: '' },
         { id: 'v16', cat: 'Everyday', ur: 'چیز', tr: 'chīz', en: 'thing / item', ar: '' },
-        // Verbs & Actions (16)
         { id: 'v17', cat: 'Verbs & Actions', ur: 'جانا', tr: 'jānā', en: 'to go', ar: '' },
         { id: 'v18', cat: 'Verbs & Actions', ur: 'آنا', tr: 'ānā', en: 'to come', ar: '' },
         { id: 'v19', cat: 'Verbs & Actions', ur: 'کرنا', tr: 'karnā', en: 'to do', ar: '' },
@@ -1009,7 +971,6 @@
         { id: 'v30', cat: 'Verbs & Actions', ur: 'چلنا', tr: 'chalnā', en: 'to walk / move', ar: '' },
         { id: 'v31', cat: 'Verbs & Actions', ur: 'بیٹھنا', tr: 'baiṭhnā', en: 'to sit', ar: '' },
         { id: 'v32', cat: 'Verbs & Actions', ur: 'ملنا', tr: 'milnā', en: 'to meet / get', ar: '' },
-        // Food & Chai (16)
         { id: 'v33', cat: 'Food & Chai', ur: 'پانی', tr: 'pānī', en: 'water', ar: '' },
         { id: 'v34', cat: 'Food & Chai', ur: 'چائے', tr: 'chāe', en: 'tea / chai', ar: '' },
         { id: 'v35', cat: 'Food & Chai', ur: 'دودھ', tr: 'dūdh', en: 'milk', ar: '' },
@@ -1026,7 +987,6 @@
         { id: 'v46', cat: 'Food & Chai', ur: 'گرم', tr: 'garm', en: 'hot / warm', ar: '' },
         { id: 'v47', cat: 'Food & Chai', ur: 'ٹھنڈا', tr: 'ṭhanḍā', en: 'cold', ar: '' },
         { id: 'v48', cat: 'Food & Chai', ur: 'گوشت', tr: 'gosht', en: 'meat', ar: '' },
-        // Travel & City (15)
         { id: 'v49', cat: 'Travel & City', ur: 'بازار', tr: 'bāzār', en: 'market / souk', ar: '' },
         { id: 'v50', cat: 'Travel & City', ur: 'دکان', tr: 'dukān', en: 'shop / store', ar: 'دكان' },
         { id: 'v51', cat: 'Travel & City', ur: 'شہر', tr: 'shahr', en: 'city', ar: '' },
@@ -1042,7 +1002,6 @@
         { id: 'v61', cat: 'Travel & City', ur: 'ہوائی اڈہ', tr: 'hawāī aḍḍa', en: 'airport', ar: 'هواء' },
         { id: 'v62', cat: 'Travel & City', ur: 'باہر', tr: 'bāhar', en: 'outside', ar: '' },
         { id: 'v63', cat: 'Travel & City', ur: 'اندر', tr: 'andar', en: 'inside', ar: '' },
-        // Work & Business (14)
         { id: 'v64', cat: 'Work & Business', ur: 'دفتر', tr: 'daftar', en: 'office', ar: 'دفتر' },
         { id: 'v65', cat: 'Work & Business', ur: 'کام', tr: 'kām', en: 'work / job', ar: '' },
         { id: 'v66', cat: 'Work & Business', ur: 'تاجر', tr: 'tājir', en: 'merchant / trader', ar: 'تاجر' },
@@ -1057,7 +1016,6 @@
         { id: 'v75', cat: 'Work & Business', ur: 'مشکل', tr: 'mushkil', en: 'difficult', ar: 'مشكل' },
         { id: 'v76', cat: 'Work & Business', ur: 'آسان', tr: 'āsān', en: 'easy', ar: '' },
         { id: 'v77', cat: 'Work & Business', ur: 'ضروری', tr: 'zarūrī', en: 'important / urgent', ar: 'ضروري' },
-        // Legal & Formal (14)
         { id: 'v78', cat: 'Legal & Formal', ur: 'قانون', tr: 'qānūn', en: 'law', ar: 'قانون' },
         { id: 'v79', cat: 'Legal & Formal', ur: 'حق', tr: 'haq', en: 'right / truth', ar: 'حق' },
         { id: 'v80', cat: 'Legal & Formal', ur: 'وکیل', tr: 'wakīl', en: 'lawyer', ar: 'وكيل' },
@@ -1072,7 +1030,6 @@
         { id: 'v89', cat: 'Legal & Formal', ur: 'اجازت', tr: 'ijāzat', en: 'permission', ar: 'إجازة' },
         { id: 'v90', cat: 'Legal & Formal', ur: 'شکایت', tr: 'shikāyat', en: 'complaint', ar: 'شكاية' },
         { id: 'v91', cat: 'Legal & Formal', ur: 'انصاف', tr: 'insāf', en: 'justice', ar: 'إنصاف' },
-        // Time & Numbers (14)
         { id: 'v92', cat: 'Time & Numbers', ur: 'وقت', tr: 'waqt', en: 'time', ar: 'وقت' },
         { id: 'v93', cat: 'Time & Numbers', ur: 'آج', tr: 'āj', en: 'today', ar: '' },
         { id: 'v94', cat: 'Time & Numbers', ur: 'کل', tr: 'kal', en: 'tomorrow / yesterday', ar: '' },
@@ -1087,7 +1044,6 @@
         { id: 'v103', cat: 'Time & Numbers', ur: 'چار', tr: 'chār', en: 'four', ar: '' },
         { id: 'v104', cat: 'Time & Numbers', ur: 'پانچ', tr: 'pānch', en: 'five', ar: '' },
         { id: 'v105', cat: 'Time & Numbers', ur: 'دس', tr: 'das', en: 'ten', ar: '' },
-        // Family & People (13)
         { id: 'v106', cat: 'Family & People', ur: 'دوست', tr: 'dost', en: 'friend', ar: '' },
         { id: 'v107', cat: 'Family & People', ur: 'خاندان', tr: 'khāndān', en: 'family', ar: '' },
         { id: 'v108', cat: 'Family & People', ur: 'ماں', tr: 'mān', en: 'mother', ar: '' },
@@ -1101,7 +1057,6 @@
         { id: 'v116', cat: 'Family & People', ur: 'ہمسایہ', tr: 'hamsāya', en: 'neighbor', ar: '' },
         { id: 'v117', cat: 'Family & People', ur: 'استاد', tr: 'ustād', en: 'teacher', ar: 'أستاذ' },
         { id: 'v118', cat: 'Family & People', ur: 'ساتھی', tr: 'sāthī', en: 'colleague / companion', ar: '' },
-        // Emotions & Adjectives (14)
         { id: 'v119', cat: 'Emotions & Adjectives', ur: 'اچھا', tr: 'achhā', en: 'good / okay', ar: '' },
         { id: 'v120', cat: 'Emotions & Adjectives', ur: 'خوبصورت', tr: 'khūbsūrat', en: 'beautiful', ar: 'صورة' },
         { id: 'v121', cat: 'Emotions & Adjectives', ur: 'خوش', tr: 'khush', en: 'happy', ar: '' },
@@ -1119,7 +1074,144 @@
       ];
 
       // -------------------------------------------------------------------
-      // DATA: 8 RICH READING STORIES (NO WRITING MODE)
+      // DATA: SCRIPT & ALPHABET
+      // -------------------------------------------------------------------
+      const EXTRA_LETTERS = [
+        { ch: 'پ', name: 'Pe', sound: 'p (as in pen)', exUr: 'پانی', exTr: 'pānī (water)' },
+        { ch: 'ٹ', name: 'Ṭe', sound: 'hard retroflex t', exUr: 'ٹیکسی', exTr: 'ṭaiksī (taxi)' },
+        { ch: 'چ', name: 'Che', sound: 'ch (as in chair)', exUr: 'چائے', exTr: 'chāe (tea)' },
+        { ch: 'ڈ', name: 'Ḍāl', sound: 'hard retroflex d', exUr: 'ڈبہ', exTr: 'ḍabba (box)' },
+        { ch: 'ڑ', name: 'Ṛe', sound: 'hard flap r', exUr: 'سڑک', exTr: 'saṛak (road)' },
+        { ch: 'ژ', name: 'Zhe', sound: 'zh (as in measure)', exUr: 'ژالہ', exTr: 'zhāla (hail)' },
+        { ch: 'گ', name: 'Gāf', sound: 'hard g (as in go)', exUr: 'گھر', exTr: 'ghar (home)' },
+      ];
+
+      const ALPHABET = [
+        { ch: 'ا', name: 'Alif', sound: 'ā / a', exUr: 'آج', exTr: 'āj (today)', extra: false },
+        { ch: 'ب', name: 'Be', sound: 'b', exUr: 'بازار', exTr: 'bāzār', extra: false },
+        { ch: 'پ', name: 'Pe', sound: 'p', exUr: 'پانی', exTr: 'pānī', extra: true },
+        { ch: 'ت', name: 'Te', sound: 'soft t', exUr: 'تازہ', exTr: 'tāza', extra: false },
+        { ch: 'ٹ', name: 'Ṭe', sound: 'hard t', exUr: 'ٹیکسی', exTr: 'ṭaiksī', extra: true },
+        { ch: 'ث', name: 'Se', sound: 's', exUr: 'ثبوت', exTr: 'subūt', extra: false },
+        { ch: 'ج', name: 'Jīm', sound: 'j', exUr: 'جی', exTr: 'jī', extra: false },
+        { ch: 'چ', name: 'Che', sound: 'ch', exUr: 'چائے', exTr: 'chāe', extra: true },
+        { ch: 'ح', name: 'Baṛī He', sound: 'h', exUr: 'حق', exTr: 'haq', extra: false },
+        { ch: 'خ', name: 'Khe', sound: 'kh', exUr: 'خبر', exTr: 'khabar', extra: false },
+        { ch: 'د', name: 'Dāl', sound: 'soft d', exUr: 'دوست', exTr: 'dost', extra: false },
+        { ch: 'ڈ', name: 'Ḍāl', sound: 'hard d', exUr: 'ڈبہ', exTr: 'ḍabba', extra: true },
+        { ch: 'ذ', name: 'Zāl', sound: 'z', exUr: 'ذمہ', exTr: 'zimma', extra: false },
+        { ch: 'ر', name: 'Re', sound: 'r', exUr: 'روٹی', exTr: 'roṭī', extra: false },
+        { ch: 'ڑ', name: 'Ṛe', sound: 'hard r', exUr: 'سڑک', exTr: 'saṛak', extra: true },
+        { ch: 'ز', name: 'Ze', sound: 'z', exUr: 'زمانہ', exTr: 'zamāna', extra: false },
+        { ch: 'ژ', name: 'Zhe', sound: 'zh', exUr: 'ژالہ', exTr: 'zhāla', extra: true },
+        { ch: 'س', name: 'Sīn', sound: 's', exUr: 'سلام', exTr: 'salām', extra: false },
+        { ch: 'ش', name: 'Shīn', sound: 'sh', exUr: 'شکریہ', exTr: 'shukriya', extra: false },
+        { ch: 'ص', name: 'Suād', sound: 's', exUr: 'صاف', exTr: 'sāf', extra: false },
+        { ch: 'ض', name: 'Zuād', sound: 'z', exUr: 'ضروری', exTr: 'zarūrī', extra: false },
+        { ch: 'ط', name: 'Toe', sound: 't', exUr: 'طارق', exTr: 'Tāriq', extra: false },
+        { ch: 'ظ', name: 'Zoe', sound: 'z', exUr: 'ظاہر', exTr: 'zāhir', extra: false },
+        { ch: 'ع', name: 'Ain', sound: 'a / silent', exUr: 'عدالت', exTr: 'adālat', extra: false },
+        { ch: 'غ', name: 'Ghain', sound: 'gh', exUr: 'غلط', exTr: 'ghalat', extra: false },
+        { ch: 'ف', name: 'Fe', sound: 'f', exUr: 'فیصلہ', exTr: 'faisla', extra: false },
+        { ch: 'ق', name: 'Qāf', sound: 'q / k', exUr: 'قانون', exTr: 'qānūn', extra: false },
+        { ch: 'ک', name: 'Kāf', sound: 'k', exUr: 'کتاب', exTr: 'kitāb', extra: false },
+        { ch: 'گ', name: 'Gāf', sound: 'g', exUr: 'گھر', exTr: 'ghar', extra: true },
+        { ch: 'ل', name: 'Lām', sound: 'l', exUr: 'لوگ', exTr: 'log', extra: false },
+        { ch: 'م', name: 'Mīm', sound: 'm', exUr: 'مسجد', exTr: 'masjid', extra: false },
+        { ch: 'ن', name: 'Nūn', sound: 'n', exUr: 'نام', exTr: 'nām', extra: false },
+        { ch: 'و', name: 'Wāo', sound: 'w / o / ū', exUr: 'وقت', exTr: 'waqt', extra: false },
+        { ch: 'ہ', name: 'Chhoṭī He', sound: 'h', exUr: 'ہوا', exTr: 'hawā', extra: false },
+        { ch: 'ی', name: 'Chhoṭī Ye', sound: 'y / ī', exUr: 'یاد', exTr: 'yād', extra: false },
+        { ch: 'ے', name: 'Baṛī Ye', sound: 'e / ai', exUr: 'چائے', exTr: 'chāe', extra: false },
+      ];
+
+      // -------------------------------------------------------------------
+      // DATA: GRAMMAR SOV SENTENCE BUILDER
+      // -------------------------------------------------------------------
+      const B_SUB = [
+        { ur: 'میں', tr: 'Main', en: 'I', form: 'main' },
+        { ur: 'ہم', tr: 'Ham', en: 'We', form: 'pl' },
+        { ur: 'آپ', tr: 'Āp', en: 'You', form: 'pl' },
+        { ur: 'وہ', tr: 'Woh', en: 'He/She', form: 'sg' },
+      ];
+      const B_OBJ = [
+        { ur: 'چائے', tr: 'chāe', en: 'tea' },
+        { ur: 'پانی', tr: 'pānī', en: 'water' },
+        { ur: 'کتاب', tr: 'kitāb', en: 'a book' },
+        { ur: 'کھانا', tr: 'khānā', en: 'food' },
+        { ur: 'قہوہ', tr: 'qahwa', en: 'coffee' },
+        { ur: 'کام', tr: 'kām', en: 'work' },
+      ];
+      const B_VRB = [
+        { en: 'drink', main: ['پیتا ہوں', 'pītā hūn'], pl: ['پیتے ہیں', 'pīte hain'], sg: ['پیتا ہے', 'pītā hai'] },
+        { en: 'eat', main: ['کھاتا ہوں', 'khātā hūn'], pl: ['کھاتے ہیں', 'khāte hain'], sg: ['کھاتا ہے', 'khātā hai'] },
+        { en: 'read', main: ['پڑھتا ہوں', 'paṛhtā hūn'], pl: ['پڑھتے ہیں', 'paṛhte hain'], sg: ['پڑھتا ہے', 'paṛhtā hai'] },
+        { en: 'do', main: ['کرتا ہوں', 'kartā hūn'], pl: ['کرتے ہیں', 'karte hain'], sg: ['کرتا ہے', 'kartā hai'] },
+        { en: 'like', main: ['پسند کرتا ہوں', 'pasand kartā hūn'], pl: ['پسند کرتے ہیں', 'pasand karte hain'], sg: ['پسند کرتا ہے', 'pasand kartā hai'] },
+      ];
+
+      // -------------------------------------------------------------------
+      // DATA: 24 ESSENTIAL PHRASES & 3 REAL DIALOGUES
+      // -------------------------------------------------------------------
+      const PHRASES = [
+        { grp: 'Greetings', ur: 'السلام علیکم', tr: 'Assalām-o-Alaikum', en: 'Hello / Peace be upon you', ar: 'سلام' },
+        { grp: 'Greetings', ur: 'وعلیکم السلام', tr: 'Wa-alaikum-ussalām', en: 'And peace be upon you', ar: 'سلام' },
+        { grp: 'Greetings', ur: 'آپ کیسے ہیں؟', tr: 'Āp kaise hain?', en: 'How are you? (polite)', ar: '' },
+        { grp: 'Greetings', ur: 'میں ٹھیک ہوں، شکریہ', tr: 'Main ṭhīk hūn, shukriya', en: 'I am fine, thank you', ar: 'شكراً' },
+        { grp: 'Greetings', ur: 'آپ سے مل کر خوشی ہوئی', tr: 'Āp se mil kar khushī huī', en: 'Nice to meet you', ar: '' },
+        { grp: 'Greetings', ur: 'خدا حافظ', tr: 'Khudā hāfiz', en: 'Goodbye', ar: 'حافظ' },
+        { grp: 'Politeness', ur: 'شکریہ / مہربانی', tr: 'Shukriya / mehrbānī', en: 'Thank you / kind of you', ar: 'شكراً' },
+        { grp: 'Politeness', ur: 'معاف کیجیے', tr: 'Muāf kījiye', en: 'Excuse me / sorry', ar: 'عفو' },
+        { grp: 'Politeness', ur: 'کوئی بات نہیں', tr: 'Koī bāt nahīn', en: 'No problem / you’re welcome', ar: '' },
+        { grp: 'Politeness', ur: 'جی بالکل', tr: 'Jī bilkul', en: 'Yes, of course', ar: '' },
+        { grp: 'Politeness', ur: 'آہستہ بولیے', tr: 'Āhista boliye', en: 'Please speak slowly', ar: '' },
+        { grp: 'Politeness', ur: 'کیا آپ میری مدد کر سکتے ہیں؟', tr: 'Kyā āp merī madad kar sakte hain?', en: 'Can you help me?', ar: 'مدد' },
+        { grp: 'Cafe & Food', ur: 'ایک کپ چائے دیجیے', tr: 'Ek kap chāe dījiye', en: 'One cup of tea, please', ar: '' },
+        { grp: 'Cafe & Food', ur: 'پانی ملے گا؟', tr: 'Pānī milegā?', en: 'Could I get some water?', ar: '' },
+        { grp: 'Cafe & Food', ur: 'چینی کم رکھیں', tr: 'Chīnī kam rakhein', en: 'Less sugar, please', ar: '' },
+        { grp: 'Cafe & Food', ur: 'کھانا بہت اچھا ہے', tr: 'Khānā bahut achhā hai', en: 'The food is delicious', ar: '' },
+        { grp: 'Cafe & Food', ur: 'بل دیجیے', tr: 'Bil dījiye', en: 'The bill, please', ar: '' },
+        { grp: 'Cafe & Food', ur: 'ناشتہ کب ملے گا؟', tr: 'Nāshta kab milegā?', en: 'When is breakfast served?', ar: '' },
+        { grp: 'Market & Travel', ur: 'یہ کتنے کا ہے؟', tr: 'Yeh kitne kā hai?', en: 'How much is this?', ar: '' },
+        { grp: 'Market & Travel', ur: 'قیمت کم کریں', tr: 'Qīmat kam karein', en: 'Please lower the price', ar: 'قيمة' },
+        { grp: 'Market & Travel', ur: 'بازار کہاں ہے؟', tr: 'Bāzār kahān hai?', en: 'Where is the market?', ar: '' },
+        { grp: 'Market & Travel', ur: 'سیدھا جائیں', tr: 'Sīdhā jāein', en: 'Go straight ahead', ar: '' },
+        { grp: 'Market & Travel', ur: 'مجھے ٹیکسی چاہیے', tr: 'Mujhe ṭaiksī chāhiye', en: 'I need a taxi', ar: '' },
+        { grp: 'Market & Travel', ur: 'میں ابھی آ رہا ہوں', tr: 'Main abhī ā rahā hūn', en: 'I am coming right now', ar: '' },
+      ];
+
+      const DIALOGUES = [
+        {
+          id: 'd1', title: 'At the Chai Shop',
+          lines: [
+            { sp: 'A', ur: 'السلام علیکم! گرم چائے ملے گی؟', tr: 'Assalām-o-Alaikum! Garm chāe milegī?', en: 'Hello! Is hot tea available?' },
+            { sp: 'B', ur: 'وعلیکم السلام! جی بالکل، چینی کتنی؟', tr: 'Wa-alaikum-ussalām! Jī bilkul, chīnī kitnī?', en: 'Hello! Yes of course, how much sugar?' },
+            { sp: 'A', ur: 'چینی کم اور دودھ زیادہ۔', tr: 'Chīnī kam aur dūdh ziyāda.', en: 'Less sugar and extra milk.' },
+            { sp: 'B', ur: 'ٹھیک ہے، ایک منٹ میں لاتا ہوں۔', tr: 'Ṭhīk hai, ek minaṭ mein lātā hūn.', en: 'Okay, I will bring it in a minute.' },
+          ]
+        },
+        {
+          id: 'd2', title: 'At the Market',
+          lines: [
+            { sp: 'A', ur: 'یہ تازہ پھل کتنے کا ہے؟', tr: 'Yeh tāza phal kitne kā hai?', en: 'How much is this fresh fruit?' },
+            { sp: 'B', ur: 'یہ دس درہم کا ہے۔', tr: 'Yeh das dirham kā hai.', en: 'It is ten dirhams.' },
+            { sp: 'A', ur: 'بہت اچھا، مجھے دو کلو دیجیے۔', tr: 'Bahut achhā, mujhe do kilo dījiye.', en: 'Very good, give me two kilos.' },
+            { sp: 'B', ur: 'جی شکریہ، یہ لیجیے۔', tr: 'Jī shukriya, yeh lījiye.', en: 'Thank you, here you go.' },
+          ]
+        },
+        {
+          id: 'd3', title: 'At the Office',
+          lines: [
+            { sp: 'A', ur: 'آج ہماری ملاقات کتنے بجے ہے؟', tr: 'Āj hamārī mulāqāt kitne baje hai?', en: 'What time is our meeting today?' },
+            { sp: 'B', ur: 'دوپہر دو بجے دفتر میں۔', tr: 'Dopahar do baje daftar mein.', en: 'At two in the afternoon in the office.' },
+            { sp: 'A', ur: 'معاہدہ کے کاغذ تیار ہیں؟', tr: 'Muāhida ke kāghaz taiyār hain?', en: 'Are the contract papers ready?' },
+            { sp: 'B', ur: 'جی ہاں، سب کاغذ صاف اور تیار ہیں۔', tr: 'Jī hān, sab kāghaz sāf aur taiyār hain.', en: 'Yes, all papers are clear and ready.' },
+          ]
+        },
+      ];
+
+      // -------------------------------------------------------------------
+      // DATA: 8 READ-ONLY SHORT STORIES
       // -------------------------------------------------------------------
       const STORIES = [
         {
@@ -1150,7 +1242,7 @@
         {
           id: 's6', title: 'A Visit to the Office', level: 'Intermediate', time: '3 min read',
           ur: 'دوپہر کے وقت میں ایک نئے معاہدہ پر دستخط کے لیے دفتر گیا۔ وہاں کام بہت زیادہ تھا مگر سب لوگ خوش اور مددگار تھے۔ ہم نے کاغذ دیکھے، قیمت پر بات کی اور صحیح فیصلہ کیا۔ کام آسان ہو گیا اور میں شکرگزار ہوا۔',
-          roman: 'Dopahar ke waqt main ek naye muāhida par dastkhat ke liye daftar gayā. Wahān kām bahut ziyāda thā magar sab log khush aur madadgār theft. Ham ne kāghaz dekhe, qīmat par bāt kī aur sahīh faisla kiyā. Kām āsān ho gayā aur main shukrguzār huā.',
+          roman: 'Dopahar ke waqt main ek naye muāhida par dastkhat ke liye daftar gayā. Wahān kām bahut ziyāda thā magar sab log khush aur madadgār the. Ham ne kāghaz dekhe, qīmat par bāt kī aur sahīh faisla kiyā. Kām āsān ho gayā aur main shukrguzār huā.',
         },
         {
           id: 's7', title: 'The Lost Key', level: 'Beginner', time: '2 min read',
@@ -1164,10 +1256,15 @@
         },
       ];
 
-      // Extra dictionary for story connector words
       const STORY_DICT = [
         { ur: 'موسم', tr: 'mausam', en: 'weather', ar: 'موسم' },
         { ur: 'بہت', tr: 'bahut', en: 'very / much', ar: '' },
+        { ur: 'روز', tr: 'roz', en: 'every day / daily', ar: '' },
+        { ur: 'پسند', tr: 'pasand', en: 'like / favorite', ar: '' },
+        { ur: 'کرتا', tr: 'kartā', en: 'do (masc.)', ar: '' },
+        { ur: 'ہمارے', tr: 'hamāre', en: 'our (pl.)', ar: '' },
+        { ur: 'جا', tr: 'jā', en: 'going / go', ar: '' },
+        { ur: 'رہے', tr: 'rahe', en: 'are (-ing)', ar: '' },
         { ur: 'تھا', tr: 'thā', en: 'was (masc.)', ar: '' },
         { ur: 'تھی', tr: 'thī', en: 'was (fem.)', ar: '' },
         { ur: 'تھیں', tr: 'thīn', en: 'were', ar: '' },
@@ -1229,185 +1326,130 @@
         { ur: 'ہوا', tr: 'hawā', en: 'breeze / air', ar: 'هواء' },
         { ur: 'جگہ', tr: 'jagah', en: 'place', ar: '' },
         { ur: 'آخر', tr: 'ākhir', en: 'end / finally', ar: 'آخر' },
+        { ur: 'یہ', tr: 'yeh', en: 'this / it', ar: '' },
+        { ur: 'وہ', tr: 'woh', en: 'he / she / that', ar: '' },
+        { ur: 'میرا', tr: 'merā', en: 'my (masc.)', ar: '' },
+        { ur: 'میری', tr: 'merī', en: 'my (fem.)', ar: '' },
+        { ur: 'میرے', tr: 'mere', en: 'my (pl.)', ar: '' },
+        { ur: 'ہوں', tr: 'hūn', en: 'am', ar: '' },
+        { ur: 'آپ', tr: 'āp', en: 'you (polite)', ar: '' },
+        { ur: 'ہم', tr: 'ham', en: 'we', ar: '' },
+        { ur: 'کیا', tr: 'kyā', en: 'what / question marker', ar: '' },
+        { ur: 'کہاں', tr: 'kahān', en: 'where', ar: '' },
+        { ur: 'سب', tr: 'sab', en: 'all / everyone', ar: '' },
+        { ur: 'لوگ', tr: 'log', en: 'people', ar: '' },
+        { ur: 'ضرور', tr: 'zarūr', en: 'surely / of course', ar: 'ضرورة' },
+        { ur: 'بنا', tr: 'banā', en: 'make / built', ar: '' },
+        { ur: 'چاہیے', tr: 'chāhiye', en: 'need / should', ar: '' },
+        { ur: 'ملتی', tr: 'miltī', en: 'is available / found', ar: '' },
+        { ur: 'ملتا', tr: 'miltā', en: 'is available / found', ar: '' },
+        { ur: 'کرنے', tr: 'karne', en: 'to do', ar: '' },
+        { ur: 'پیتا', tr: 'pītā', en: 'drink (masc.)', ar: '' },
+        { ur: 'رہا', tr: 'rahā', en: 'staying / -ing', ar: '' },
+        { ur: 'کھلا', tr: 'khulā', en: 'open', ar: '' },
+        { ur: 'بند', tr: 'band', en: 'closed', ar: '' },
+        { ur: 'بڑے', tr: 'baṛe', en: 'big / large (pl.)', ar: '' },
+        { ur: 'چھوٹی', tr: 'chhoṭī', en: 'small (fem.)', ar: '' },
+        { ur: 'اچھی', tr: 'achhī', en: 'good (fem.)', ar: '' },
+        { ur: 'پرانے', tr: 'purāne', en: 'old (pl.)', ar: '' },
+        { ur: 'نئے', tr: 'naye', en: 'new (pl.)', ar: '' },
+        { ur: 'چیزیں', tr: 'chīzein', en: 'things', ar: '' },
+        { ur: 'سڑکیں', tr: 'saṛkein', en: 'roads', ar: '' },
+        { ur: 'ٹھنڈے', tr: 'ṭhanḍe', en: 'cold (pl.)', ar: '' },
+        { ur: 'ٹھنڈی', tr: 'ṭhanḍī', en: 'cold (fem.)', ar: '' },
+        { ur: 'خوش', tr: 'khush', en: 'happy', ar: '' },
       ];
 
-      // -------------------------------------------------------------------
-      // DATA: 24 ESSENTIAL PHRASES + 3 DIALOGUES
-      // -------------------------------------------------------------------
-      const PHRASES = [
-        // Greetings
-        { grp: 'Greetings', ur: 'السلام علیکم', tr: 'Assalām-o-Alaikum', en: 'Hello / Peace be upon you', ar: 'سلام' },
-        { grp: 'Greetings', ur: 'وعلیکم السلام', tr: 'Wa Alaikum Assalām', en: 'And peace be upon you', ar: 'سلام' },
-        { grp: 'Greetings', ur: 'آپ کیسے ہیں؟', tr: 'Āp kaise hain?', en: 'How are you? (respectful)', ar: '' },
-        { grp: 'Greetings', ur: 'میں ٹھیک ہوں، شکریہ۔', tr: 'Main ṭhīk hūn, shukriya.', en: 'I am fine, thank you.', ar: 'شكراً' },
-        { grp: 'Greetings', ur: 'آپ سے مل کر خوشی ہوئی۔', tr: 'Āp se mil kar khushī huī.', en: 'Nice to meet you.', ar: '' },
-        // Polite Requests
-        { grp: 'Polite Requests', ur: 'براہِ مہربانی', tr: 'Barāh-e-mehrbānī', en: 'Please (polite)', ar: '' },
-        { grp: 'Polite Requests', ur: 'معاف کیجیے۔', tr: 'Muāf kījiye.', en: 'Excuse me / I am sorry.', ar: 'عفو' },
-        { grp: 'Polite Requests', ur: 'آہستہ بولیے۔', tr: 'Āhista boliye.', en: 'Please speak slowly.', ar: '' },
-        { grp: 'Polite Requests', ur: 'کیا آپ مدد کر سکتے ہیں؟', tr: 'Kyā āp madad kar sakte hain?', en: 'Can you help me?', ar: 'مدد' },
-        { grp: 'Polite Requests', ur: 'دوبارہ کہیے۔', tr: 'Dobāra kahiye.', en: 'Please say that again.', ar: '' },
-        // Dining
-        { grp: 'Dining', ur: 'ایک کپ چائے دیجیے۔', tr: 'Ek kap chāe dījiye.', en: 'One cup of chai, please.', ar: '' },
-        { grp: 'Dining', ur: 'چینی کم رکھیے۔', tr: 'Chīnī kam rakhiye.', en: 'Keep the sugar less.', ar: '' },
-        { grp: 'Dining', ur: 'پانی ملے گا؟', tr: 'Pānī mile gā?', en: 'Can I get some water?', ar: '' },
-        { grp: 'Dining', ur: 'کھانا بہت اچھا ہے۔', tr: 'Khānā bahut achhā hai.', en: 'The food is very good.', ar: '' },
-        { grp: 'Dining', ur: 'حساب دیجیے۔', tr: 'Hisāb dījiye.', en: 'The bill, please.', ar: 'حساب' },
-        // Directions
-        { grp: 'Directions', ur: 'بازار کہاں ہے؟', tr: 'Bāzār kahān hai?', en: 'Where is the market?', ar: '' },
-        { grp: 'Directions', ur: 'سیدھا جائیے۔', tr: 'Sīdhā jāiye.', en: 'Go straight ahead.', ar: '' },
-        { grp: 'Directions', ur: 'دائیں مڑیں۔', tr: 'Dāein muṛein.', en: 'Turn right.', ar: '' },
-        { grp: 'Directions', ur: 'بائیں مڑیں۔', tr: 'Bāein muṛein.', en: 'Turn left.', ar: '' },
-        { grp: 'Directions', ur: 'یہ کتنے کا ہے؟', tr: 'Yeh kitne kā hai?', en: 'How much is this?', ar: '' },
-        // Office / Work
-        { grp: 'Office & Work', ur: 'میری ایک ملاقات ہے۔', tr: 'Merī ek mulāqāt hai.', en: 'I have a meeting.', ar: 'ملاقاة' },
-        { grp: 'Office & Work', ur: 'معاہدہ تیار ہے۔', tr: 'Muāhida taiyār hai.', en: 'The contract is ready.', ar: 'معاهدة' },
-        { grp: 'Office & Work', ur: 'یہاں دستخط کیجیے۔', tr: 'Yahān dastkhat kījiye.', en: 'Please sign here.', ar: 'خط' },
-        { grp: 'Office & Work', ur: 'کل صبح ملتے ہیں۔', tr: 'Kal subah milte hain.', en: 'See you tomorrow morning.', ar: 'صبح' },
-      ];
+      // Auto-build short, natural Urdu & Roman Urdu example sentence for every vocab word
+      function getVocabExample(w) {
+        if (w.exUr && w.exRom) return { exUr: w.exUr, exRom: w.exRom };
+        const ur = w.ur || '';
+        const tr = w.tr || '';
+        if (w.cat === 'Verbs & Actions') {
+          return { exUr: `میں روز ${ur} پسند کرتا ہوں۔`, exRom: `Main roz ${tr} pasand kartā hūn.` };
+        }
+        if (w.cat === 'Food & Chai') {
+          return { exUr: `یہ ${ur} بہت تازہ اور اچھا ہے۔`, exRom: `Yeh ${tr} bahut tāza aur achhā hai.` };
+        }
+        if (w.cat === 'Travel & City') {
+          return { exUr: `آج ہم ${ur} جا رہے ہیں۔`, exRom: `Āj ham ${tr} jā rahe hain.` };
+        }
+        if (w.cat === 'Work & Business' || w.cat === 'Legal & Formal') {
+          return { exUr: `دفتر میں ${ur} بہت ضروری ہے۔`, exRom: `Daftar mein ${tr} bahut zarūrī hai.` };
+        }
+        if (w.cat === 'Family & People') {
+          return { exUr: `وہ میرا بہت اچھا ${ur} ہے۔`, exRom: `Woh merā bahut achhā ${tr} hai.` };
+        }
+        if (w.cat === 'Emotions & Adjectives') {
+          return { exUr: `آج سب لوگ بہت ${ur} ہیں۔`, exRom: `Āj sab log bahut ${tr} hain.` };
+        }
+        if (w.cat === 'Time & Numbers') {
+          return { exUr: `ہمارے پاس ${ur} وقت ہے۔`, exRom: `Hamāre pās ${tr} waqt hai.` };
+        }
+        return { exUr: `یہ ${ur} بہت اچھا ہے۔`, exRom: `Yeh ${tr} bahut achhā hai.` };
+      }
 
-      const DIALOGUES = [
-        {
-          id: 'cafe', title: 'At a Café',
-          lines: [
-            { sp: 'A', ur: 'السلام علیکم! ایک گرم چائے دینا۔', tr: 'Assalām-o-Alaikum! Ek garm chāe denā.', en: 'Hello! One hot chai please.' },
-            { sp: 'B', ur: 'جی ضرور! چینی کم یا زیادہ؟', tr: 'Jī zarūr! Chīnī kam yā ziyāda?', en: 'Yes of course! Less or more sugar?' },
-            { sp: 'A', ur: 'چینی کم اور دودھ زیادہ۔ شکریہ!', tr: 'Chīnī kam aur dūdh ziyāda. Shukriya!', en: 'Less sugar and more milk. Thanks!' },
-          ],
-        },
-        {
-          id: 'dir', title: 'Asking Directions',
-          lines: [
-            { sp: 'A', ur: 'معاف کیجیے، بازار کہاں ہے؟', tr: 'Muāf kījiye, bāzār kahān hai?', en: 'Excuse me, where is the market?' },
-            { sp: 'B', ur: 'سیدھا جائیے اور دائیں مڑیں۔', tr: 'Sīdhā jāiye aur dāein muṛein.', en: 'Go straight and turn right.' },
-            { sp: 'A', ur: 'بہت شکریہ، خدا حافظ۔', tr: 'Bahut shukriya, khudā hāfiz.', en: 'Thank you very much, goodbye.' },
-          ],
-        },
-        {
-          id: 'work', title: 'First Day at Work',
-          lines: [
-            { sp: 'A', ur: 'خوش آمدید! میرا نام طارق ہے۔', tr: 'Khush āmadīd! Merā nām Tāriq hai.', en: 'Welcome! My name is Tariq.' },
-            { sp: 'B', ur: 'آپ سے مل کر خوشی ہوئی، طارق۔', tr: 'Āp se mil kar khushī huī, Tāriq.', en: 'Nice to meet you, Tariq.' },
-            { sp: 'A', ur: 'آئیے، دفتر دیکھتے ہیں۔', tr: 'Āiye, daftar dekhte hain.', en: 'Come, let us see the office.' },
-          ],
-        },
-      ];
-
-      // -------------------------------------------------------------------
-      // DATA: SCRIPT & ALPHABET
-      // -------------------------------------------------------------------
-      const EXTRA_LETTERS = [
-        { ch: 'پ', name: 'Pe', sound: 'p (pen)', exUr: 'پانی', exTr: 'pānī — water' },
-        { ch: 'ٹ', name: 'Ṭe', sound: 'hard t', exUr: 'ٹیکسی', exTr: 'ṭaiksī — taxi' },
-        { ch: 'چ', name: 'Che', sound: 'ch (chair)', exUr: 'چائے', exTr: 'chāe — tea' },
-        { ch: 'ڈ', name: 'Ḍāl', sound: 'hard d', exUr: 'ڈاکٹر', exTr: 'ḍākṭar — doctor' },
-        { ch: 'ڑ', name: 'Ṛe', sound: 'flap r', exUr: 'سڑک', exTr: 'saṛak — road' },
-        { ch: 'ژ', name: 'Zhe', sound: 'zh (measure)', exUr: 'ژالہ', exTr: 'zhāla — hail' },
-        { ch: 'گ', name: 'Gāf', sound: 'hard g (go)', exUr: 'گھر', exTr: 'ghar — home' },
-      ];
-
-      const ALPHABET = [
-        { ch: 'ا', name: 'Alif', sound: 'a / ā', exUr: 'آج', exTr: 'āj — today', extra: false },
-        { ch: 'ب', name: 'Be', sound: 'b', exUr: 'بازار', exTr: 'bāzār — market', extra: false },
-        { ch: 'پ', name: 'Pe', sound: 'p', exUr: 'پانی', exTr: 'pānī — water', extra: true },
-        { ch: 'ت', name: 'Te', sound: 'soft t', exUr: 'تازہ', exTr: 'tāza — fresh', extra: false },
-        { ch: 'ٹ', name: 'Ṭe', sound: 'hard t', exUr: 'ٹیکسی', exTr: 'ṭaiksī — taxi', extra: true },
-        { ch: 'ث', name: 'Se', sound: 's', exUr: 'ثابت', exTr: 'sābit — proven', extra: false },
-        { ch: 'ج', name: 'Jīm', sound: 'j', exUr: 'جی', exTr: 'jī — yes', extra: false },
-        { ch: 'چ', name: 'Che', sound: 'ch', exUr: 'چائے', exTr: 'chāe — tea', extra: true },
-        { ch: 'ح', name: 'Baṛī He', sound: 'h', exUr: 'حق', exTr: 'haq — right', extra: false },
-        { ch: 'خ', name: 'Khe', sound: 'kh', exUr: 'خبر', exTr: 'khabar — news', extra: false },
-        { ch: 'د', name: 'Dāl', sound: 'soft d', exUr: 'دوست', exTr: 'dost — friend', extra: false },
-        { ch: 'ڈ', name: 'Ḍāl', sound: 'hard d', exUr: 'ڈاکٹر', exTr: 'ḍākṭar — doctor', extra: true },
-        { ch: 'ذ', name: 'Zāl', sound: 'z', exUr: 'ذکر', exTr: 'zikr — mention', extra: false },
-        { ch: 'ر', name: 'Re', sound: 'r', exUr: 'رات', exTr: 'rāt — night', extra: false },
-        { ch: 'ڑ', name: 'Ṛe', sound: 'flap r', exUr: 'سڑک', exTr: 'saṛak — road', extra: true },
-        { ch: 'ز', name: 'Ze', sound: 'z', exUr: 'زمانہ', exTr: 'zamāna — era', extra: false },
-        { ch: 'ژ', name: 'Zhe', sound: 'zh', exUr: 'ژالہ', exTr: 'zhāla — hail', extra: true },
-        { ch: 'س', name: 'Sīn', sound: 's', exUr: 'سلام', exTr: 'salām — hello', extra: false },
-        { ch: 'ش', name: 'Shīn', sound: 'sh', exUr: 'شکریہ', exTr: 'shukriya — thanks', extra: false },
-        { ch: 'ص', name: 'Swād', sound: 's', exUr: 'صبح', exTr: 'subah — morning', extra: false },
-        { ch: 'ض', name: 'Zwād', sound: 'z', exUr: 'ضروری', exTr: 'zarūrī — needed', extra: false },
-        { ch: 'ط', name: 'Toe', sound: 't', exUr: 'طارق', exTr: 'Tāriq', extra: false },
-        { ch: 'ظ', name: 'Zoe', sound: 'z', exUr: 'ظاہر', exTr: 'zāhir — clear', extra: false },
-        { ch: 'ع', name: 'Ain', sound: 'a / silent', exUr: 'عدالت', exTr: 'adālat — court', extra: false },
-        { ch: 'غ', name: 'Ghain', sound: 'gh', exUr: 'غلط', exTr: 'ghalat — wrong', extra: false },
-        { ch: 'ف', name: 'Fe', sound: 'f', exUr: 'فیصلہ', exTr: 'faisla — decision', extra: false },
-        { ch: 'ق', name: 'Qāf', sound: 'q', exUr: 'قانون', exTr: 'qānūn — law', extra: false },
-        { ch: 'ک', name: 'Kāf', sound: 'k', exUr: 'کتاب', exTr: 'kitāb — book', extra: false },
-        { ch: 'گ', name: 'Gāf', sound: 'g', exUr: 'گھر', exTr: 'ghar — home', extra: true },
-        { ch: 'ل', name: 'Lām', sound: 'l', exUr: 'لغت', exTr: 'lughat — dictionary', extra: false },
-        { ch: 'م', name: 'Mīm', sound: 'm', exUr: 'ماں', exTr: 'mān — mother', extra: false },
-        { ch: 'ن', name: 'Nūn', sound: 'n', exUr: 'نام', exTr: 'nām — name', extra: false },
-        { ch: 'و', name: 'Wāo', sound: 'w / o / ū', exUr: 'وقت', exTr: 'waqt — time', extra: false },
-        { ch: 'ہ', name: 'He', sound: 'h', exUr: 'ہم', exTr: 'ham — we', extra: false },
-        { ch: 'ی', name: 'Chhoṭī Ye', sound: 'y / ī', exUr: 'یہ', exTr: 'yeh — this', extra: false },
-        { ch: 'ے', name: 'Baṛī Ye', sound: 'e / ai', exUr: 'چائے', exTr: 'chāe — tea', extra: false },
-      ];
-
-      // -------------------------------------------------------------------
-      // DATA: GRAMMAR BUILDER
-      // -------------------------------------------------------------------
-      const B_SUB = [
-        { ur: 'میں', tr: 'Main', en: 'I', form: 'main' },
-        { ur: 'آپ', tr: 'Āp', en: 'You (polite)', form: 'pl' },
-        { ur: 'ہم', tr: 'Ham', en: 'We', form: 'pl' },
-        { ur: 'وہ', tr: 'Woh', en: 'He / She', form: 'sg' },
-      ];
-      const B_OBJ = [
-        { ur: 'چائے', tr: 'chāe', en: 'chai' },
-        { ur: 'پانی', tr: 'pānī', en: 'water' },
-        { ur: 'کتاب', tr: 'kitāb', en: 'a book' },
-        { ur: 'معاہدہ', tr: 'muāhida', en: 'the contract' },
-      ];
-      const B_VRB = [
-        { en: 'drink', main: ['پیتا ہوں', 'pītā hūn'], pl: ['پیتے ہیں', 'pīte hain'], sg: ['پیتا ہے', 'pītā hai'] },
-        { en: 'read', main: ['پڑھتا ہوں', 'paṛhtā hūn'], pl: ['پڑھتے ہیں', 'paṛhte hain'], sg: ['پڑھتا ہے', 'paṛhtā hai'] },
-        { en: 'write', main: ['لکھتا ہوں', 'likhtā hūn'], pl: ['لکھتے ہیں', 'likhte hain'], sg: ['لکھتا ہے', 'likhtā hai'] },
-        { en: 'see', main: ['دیکھتا ہوں', 'dekhtā hūn'], pl: ['دیکھتے ہیں', 'dekhte hain'], sg: ['دیکھتا ہے', 'dekhtā hai'] },
-      ];
+      VOCAB.forEach(w => {
+        const ex = getVocabExample(w);
+        w.exUr = ex.exUr;
+        w.exRom = ex.exRom;
+      });
 
       // -------------------------------------------------------------------
       // STATE & PERSISTENCE
       // -------------------------------------------------------------------
-      const saved = safeLoad();
+      const saved = safeGet(STORE_KEY);
       const state = {
         tab: 'vocab',
         script: saved.script === 'naskh' ? 'naskh' : 'nastaliq',
+        customVocab: Array.isArray(saved.customVocab) ? saved.customVocab : [],
         learned: Array.isArray(saved.learned) ? saved.learned : [],
         starred: Array.isArray(saved.starred) ? saved.starred : [],
+        vocabView: 'grid',
+        category: 'All',
+        statusFilter: 'all',
+        search: '',
+        fcFilter: 'all',
+        fcShuffle: false,
+        flashDeck: [],
+        flashIdx: 0,
+        selLetter: ALPHABET[2],
+        builder: { s: 0, o: 0, v: 0 },
+        phraseGroup: 'All',
+        activeDlgId: 'd1',
+        dictQuery: '',
+        activeStoryId: 's1',
+        storyView: 'both',
         quiz: {
           mode: 'ur-en',
           streak: (saved.quiz && Number(saved.quiz.streak)) || 0,
           best: (saved.quiz && Number(saved.quiz.best)) || 0,
           correct: (saved.quiz && Number(saved.quiz.correct)) || 0,
           total: (saved.quiz && Number(saved.quiz.total)) || 0,
-          current: null,
           answered: false,
+          current: null,
         },
         audio: {
           voiceURI: (saved.audio && saved.audio.voiceURI) || '',
-          mode: (saved.audio && saved.audio.mode === 'roman') ? 'roman' : 'urdu',
+          mode: (saved.audio && saved.audio.mode) || 'auto',
           rate: (saved.audio && Number(saved.audio.rate)) || 0.85,
           pitch: (saved.audio && Number(saved.audio.pitch)) || 1.0,
-        },
-        vocabView: 'grid',
-        category: 'All',
-        search: '',
-        statusFilter: 'all',
-        flashDeck: [],
-        flashIdx: 0,
-        activeStoryId: 's1',
-        storyView: 'both',
-        phraseGroup: 'All',
-        activeDlgId: 'cafe',
-        selLetter: ALPHABET[2],
-        builder: { s: 0, o: 0, v: 0 },
+        }
       };
 
+      state.customVocab.forEach(cw => {
+        if (cw && cw.id && !VOCAB.some(v => v.id === cw.id)) {
+          const ex = getVocabExample(cw);
+          cw.exUr = cw.exUr || ex.exUr;
+          cw.exRom = cw.exRom || ex.exRom;
+          VOCAB.push(cw);
+        }
+      });
+
       function persist() {
-        safeSave({
+        safeSet(STORE_KEY, {
           script: state.script,
+          customVocab: state.customVocab,
           learned: state.learned,
           starred: state.starred,
           quiz: {
@@ -1421,17 +1463,194 @@
       }
 
       // -------------------------------------------------------------------
-      // UI SYNC HELPERS
+      // AUDIO MANAGER (100% window.speechSynthesis, iOS Safari/WKWebView safe)
+      // -------------------------------------------------------------------
+      const AudioManager = {
+        supported: typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined',
+        voices: [],
+        primed: false,
+        activeBtn: null,
+        retryCount: 0,
+        retryTimer: null,
+
+        init() {
+          if (!this.supported) {
+            this.updateStatusUI();
+            return;
+          }
+          this.loadVoices();
+          try {
+            window.speechSynthesis.onvoiceschanged = () => {
+              this.loadVoices();
+              this.populateVoiceSelect();
+              this.updateStatusUI();
+            };
+          } catch (e) {}
+
+          this.retryTimer = setInterval(() => {
+            this.retryCount += 1;
+            this.loadVoices();
+            if (this.voices.length > 0 || this.retryCount >= 6) {
+              clearInterval(this.retryTimer);
+              this.populateVoiceSelect();
+              this.updateStatusUI();
+            }
+          }, 500);
+
+          const unlock = () => {
+            this.prime();
+            document.removeEventListener('touchstart', unlock, true);
+            document.removeEventListener('click', unlock, true);
+          };
+          document.addEventListener('touchstart', unlock, true);
+          document.addEventListener('click', unlock, true);
+        },
+
+        prime() {
+          if (!this.supported || this.primed) return;
+          this.primed = true;
+          try {
+            const silent = new SpeechSynthesisUtterance('');
+            silent.volume = 0;
+            window.speechSynthesis.speak(silent);
+            window.speechSynthesis.cancel();
+          } catch (e) {}
+        },
+
+        loadVoices() {
+          if (!this.supported) return;
+          try {
+            const list = window.speechSynthesis.getVoices() || [];
+            if (list.length) this.voices = list;
+          } catch (e) {}
+        },
+
+        pickVoice() {
+          if (!this.voices.length) return null;
+          if (state.audio.voiceURI) {
+            const manual = this.voices.find(v => v.voiceURI === state.audio.voiceURI);
+            if (manual) return manual;
+          }
+          return (
+            this.voices.find(v => /^ur[-_]pk/i.test(v.lang)) ||
+            this.voices.find(v => /^ur[-_]in/i.test(v.lang)) ||
+            this.voices.find(v => /^ur/i.test(v.lang)) ||
+            this.voices.find(v => /^hi[-_]in/i.test(v.lang)) ||
+            this.voices.find(v => /^ar/i.test(v.lang)) ||
+            this.voices[0]
+          );
+        },
+
+        clearBtn() {
+          if (this.activeBtn) {
+            this.activeBtn.classList.remove('speaking');
+            this.activeBtn = null;
+          }
+        },
+
+        speak(urText, romanText, btnEl) {
+          if (!this.supported) {
+            toast('Speech synthesis not supported on this device.');
+            return;
+          }
+          this.prime();
+          this.loadVoices();
+
+          const mode = state.audio.mode || 'auto';
+          const voice = this.pickVoice();
+          const isHindi = voice && /^hi/i.test(voice.lang);
+          const isUrdu = voice && /^ur/i.test(voice.lang);
+
+          let text = urText || romanText;
+          if (mode === 'roman') {
+            text = romanText || urText;
+          } else if (mode === 'urdu') {
+            text = urText || romanText;
+          } else {
+            if (isUrdu) {
+              text = urText || romanText;
+            } else if (isHindi && urText) {
+              text = urduToDevanagari(urText);
+            } else if (!isUrdu && romanText) {
+              text = romanText;
+            }
+          }
+          if (!text) return;
+
+          try {
+            window.speechSynthesis.cancel();
+            this.clearBtn();
+            const utter = new SpeechSynthesisUtterance(String(text));
+            if (voice) {
+              utter.voice = voice;
+              utter.lang = voice.lang;
+            } else {
+              utter.lang = isUrdu ? 'ur-PK' : (isHindi ? 'hi-IN' : 'en-US');
+            }
+            utter.rate = state.audio.rate || 0.85;
+            utter.pitch = state.audio.pitch || 1.0;
+
+            if (btnEl) {
+              this.activeBtn = btnEl;
+              btnEl.classList.add('speaking');
+            }
+            utter.onend = () => this.clearBtn();
+            utter.onerror = () => {
+              this.clearBtn();
+              toast('Voice unavailable. Check Audio & Voice settings.');
+            };
+            window.speechSynthesis.speak(utter);
+          } catch (e) {
+            this.clearBtn();
+            toast('Could not play voice.');
+          }
+        },
+
+        populateVoiceSelect() {
+          const sel = document.getElementById('voice-select');
+          if (!sel) return;
+          if (!this.voices.length) {
+            sel.innerHTML = '<option value="">No device voices exposed yet</option>';
+            return;
+          }
+          const opts = ['<option value="">Auto (Best Urdu / Hindi match)</option>'];
+          this.voices.forEach(v => {
+            const selected = state.audio.voiceURI === v.voiceURI ? 'selected' : '';
+            opts.push(`<option value="${esc(v.voiceURI)}" ${selected}>${esc(v.name)} (${esc(v.lang)})</option>`);
+          });
+          sel.innerHTML = opts.join('');
+        },
+
+        updateStatusUI() {
+          const box = document.getElementById('audio-status-box');
+          if (!box) return;
+          if (!this.supported) {
+            box.style.background = '#fef2f2';
+            box.style.color = '#991b1b';
+            box.textContent = 'speechSynthesis is not supported in this browser.';
+            return;
+          }
+          const urCount = this.voices.filter(v => /^ur/i.test(v.lang)).length;
+          const hiCount = this.voices.filter(v => /^hi/i.test(v.lang)).length;
+          box.style.background = (urCount > 0 || hiCount > 0) ? '#e7f2f0' : '#fbf2e2';
+          box.style.color = (urCount > 0 || hiCount > 0) ? '#0f4c45' : '#8c5d12';
+          box.textContent = `Speech ready · ${this.voices.length} voice(s) (${urCount} Urdu, ${hiCount} Hindi).`;
+        }
+      };
+
+      // -------------------------------------------------------------------
+      // HEADER & NAVIGATION
       // -------------------------------------------------------------------
       function syncHeader() {
+        document.body.setAttribute('data-script', state.script);
         document.getElementById('hdr-learned').textContent = state.learned.length;
         document.getElementById('hdr-streak').textContent = state.quiz.streak;
-        document.body.setAttribute('data-script', state.script);
-        const isN = state.script === 'nastaliq';
-        document.getElementById('toggle-nastaliq').style.background = isN ? '#d49a3a' : 'transparent';
-        document.getElementById('toggle-nastaliq').style.color = isN ? '#093530' : '#d1fae5';
-        document.getElementById('toggle-naskh').style.background = !isN ? '#d49a3a' : 'transparent';
-        document.getElementById('toggle-naskh').style.color = !isN ? '#093530' : '#d1fae5';
+        const n1 = document.getElementById('toggle-nastaliq');
+        const n2 = document.getElementById('toggle-naskh');
+        n1.style.background = state.script === 'nastaliq' ? '#d49a3a' : 'transparent';
+        n1.style.color = state.script === 'nastaliq' ? '#093530' : '#d6ece8';
+        n2.style.background = state.script === 'naskh' ? '#d49a3a' : 'transparent';
+        n2.style.color = state.script === 'naskh' ? '#093530' : '#d6ece8';
       }
 
       function switchTab(id) {
@@ -1450,7 +1669,7 @@
       }
 
       // -------------------------------------------------------------------
-      // TAB 1: VOCABULARY HUB
+      // 1. VOCABULARY HUB & 3D FLASHCARDS
       // -------------------------------------------------------------------
       function getFilteredVocab() {
         const q = state.search.trim().toLowerCase();
@@ -1464,6 +1683,26 @@
         });
       }
 
+      function buildFlashDeck() {
+        let deck = [...VOCAB];
+        if (state.fcFilter === 'current') {
+          const f = getFilteredVocab();
+          deck = f.length ? f : [...VOCAB];
+        } else if (state.fcFilter === 'saved') {
+          deck = VOCAB.filter(w => state.starred.includes(w.id));
+        } else if (state.fcFilter === 'unlearned') {
+          deck = VOCAB.filter(w => !state.learned.includes(w.id));
+        }
+        if (!deck.length) deck = [...VOCAB];
+        if (state.fcShuffle) {
+          for (let i = deck.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [deck[i], deck[j]] = [deck[j], deck[i]];
+          }
+        }
+        return deck;
+      }
+
       function renderVocabCats() {
         const cats = ['All', ...new Set(VOCAB.map(w => w.cat))];
         document.getElementById('vocab-cats').innerHTML = cats.map(c => {
@@ -1475,8 +1714,9 @@
       function renderVocab() {
         const total = VOCAB.length;
         const done = state.learned.length;
-        const pct = Math.round((done / total) * 100);
+        const pct = total ? Math.round((done / total) * 100) : 0;
         document.getElementById('vocab-total-label').textContent = total;
+        document.getElementById('vocab-saved-count').textContent = state.starred.length;
         document.getElementById('vocab-progress-text').textContent = `${done} / ${total} (${pct}%)`;
         document.getElementById('vocab-progress-bar').style.width = pct + '%';
 
@@ -1492,22 +1732,31 @@
           grid.innerHTML = list.map(w => {
             const learned = state.learned.includes(w.id);
             const starred = state.starred.includes(w.id);
+            const ex = getVocabExample(w);
             return `
               <article class="card" style="padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;border-color:${learned ? '#0f4c45' : '#e5e2da'};">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
                   <div style="display:flex;flex-wrap:wrap;gap:4px;">
                     <span class="badge badge-cat">${esc(w.cat)}</span>
-                    ${w.ar ? `<span class="badge badge-ar">${esc(w.ur)} · ${esc(w.ar)}</span>` : ''}
+                    ${w.ar ? `<span class="badge badge-ar">AR: ${esc(w.ar)}</span>` : ''}
                   </div>
                   <div style="display:flex;gap:4px;flex-shrink:0;">
                     <button type="button" data-star="${esc(w.id)}" class="btn" aria-label="Save word" style="width:30px;height:30px;padding:0;border-radius:50%;background:${starred ? '#fbf2e2' : '#f8f6f2'};border-color:${starred ? '#d49a3a' : '#e5e2da'};color:${starred ? '#d49a3a' : '#94a3b8'};font-size:14px;">${starred ? '★' : '☆'}</button>
                     <button type="button" data-speak="${esc(w.ur)}" data-roman="${esc(w.tr)}" class="speak-btn" style="width:30px;height:30px;" aria-label="Pronounce ${esc(w.tr)}">${SPEAKER_SVG}</button>
                   </div>
                 </div>
-                <div style="text-align:center;padding:6px 0;">
+                <div style="text-align:center;padding:4px 0;">
                   <div class="urdu-text" style="font-size:30px;color:var(--ink);">${esc(w.ur)}</div>
                   <div style="font-size:13px;font-weight:700;color:var(--amber-warm);margin-top:2px;">${esc(w.tr)}</div>
                   <div style="font-size:15px;font-weight:700;margin-top:2px;">${esc(w.en)}</div>
+                </div>
+                <div class="vocab-ex-box">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                    <span style="font-size:9px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:0.04em;">Example · Tap words</span>
+                    <button type="button" data-speak="${esc(ex.exUr)}" data-roman="${esc(ex.exRom)}" class="speak-btn" style="width:26px;height:26px;" aria-label="Play example sentence">${SPEAKER_SVG}</button>
+                  </div>
+                  <div dir="rtl" class="urdu-text" style="font-size:18px;text-align:right;line-height:2.05;margin-top:2px;">${tokenize(ex.exUr, true)}</div>
+                  <div style="font-size:11px;line-height:1.65;color:var(--muted);font-weight:500;">${tokenize(ex.exRom, false)}</div>
                 </div>
                 <button type="button" data-learn="${esc(w.id)}" class="btn" style="width:100%;padding:8px;font-size:12px;background:${learned ? '#0f4c45' : '#f8f6f2'};color:${learned ? '#fff' : '#334155'};border-color:${learned ? '#0f4c45' : '#e5e2da'};">${learned ? '✓ Learned' : 'Mark Learned'}</button>
               </article>
@@ -1515,7 +1764,7 @@
           }).join('');
         }
 
-        state.flashDeck = list.length ? list : [...VOCAB];
+        state.flashDeck = buildFlashDeck();
         if (state.flashIdx >= state.flashDeck.length) state.flashIdx = 0;
         renderFlashcard();
       }
@@ -1534,141 +1783,116 @@
       function renderFlashcard() {
         const w = state.flashDeck[state.flashIdx];
         if (!w) return;
-        document.getElementById('fc-deck-name').textContent = state.category;
-        document.getElementById('fc-counter').textContent = `${state.flashIdx + 1} / ${state.flashDeck.length}`;
+        const total = state.flashDeck.length;
+        const pct = total ? Math.round(((state.flashIdx + 1) / total) * 100) : 0;
+        document.getElementById('fc-counter').textContent = `${state.flashIdx + 1} / ${total}`;
+        document.getElementById('fc-progress-bar').style.width = pct + '%';
         document.getElementById('fc-cat').textContent = w.cat;
         document.getElementById('fc-ur').textContent = w.ur;
         document.getElementById('fc-tr').textContent = w.tr;
+        document.getElementById('fc-en').textContent = w.en;
+        document.getElementById('fc-back-ur').textContent = w.ur;
+
+        const exBox = document.getElementById('fc-ex-container');
+        if (exBox) {
+          const ex = getVocabExample(w);
+          exBox.innerHTML = `
+            <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px;">
+              <span style="font-size:9px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#b8ddd7;">Example · Tap any word</span>
+              <button type="button" data-speak="${esc(ex.exUr)}" data-roman="${esc(ex.exRom)}" class="speak-btn" style="width:24px;height:24px;" aria-label="Play example sentence">${SPEAKER_SVG}</button>
+            </div>
+            <div dir="rtl" class="urdu-text" style="font-size:19px;color:#fff;line-height:2.0;">${tokenize(ex.exUr, true)}</div>
+            <div style="font-size:11px;color:#d6ece8;line-height:1.5;margin-top:2px;">${tokenize(ex.exRom, false)}</div>
+          `;
+          exBox.classList.remove('hidden');
+        }
+
         const sp = document.getElementById('fc-speak-btn');
         sp.dataset.speak = w.ur;
         sp.dataset.roman = w.tr;
         sp.innerHTML = SPEAKER_SVG;
-        document.getElementById('fc-en').textContent = w.en;
-        const arEl = document.getElementById('fc-ar');
+
+        const arFront = document.getElementById('fc-ar-front');
+        const arBack = document.getElementById('fc-ar-back');
         if (w.ar) {
-          arEl.textContent = `Arabic Cognate: ${w.ar}`;
-          arEl.classList.remove('hidden');
+          arFront.textContent = `AR: ${w.ar}`;
+          arFront.classList.remove('hidden');
+          arBack.textContent = `Arabic Cognate: ${w.ar}`;
+          arBack.classList.remove('hidden');
         } else {
-          arEl.classList.add('hidden');
+          arFront.classList.add('hidden');
+          arBack.classList.add('hidden');
         }
-        document.getElementById('fc-learn').textContent = state.learned.includes(w.id) ? '✓ Learned' : 'Mark Learned';
+
+        const isLearned = state.learned.includes(w.id);
+        document.getElementById('fc-learn').textContent = isLearned ? '✓ Learned' : '✓ Got It';
       }
 
       // -------------------------------------------------------------------
-      // TAB 2: READ STORIES & FLOATING WORD CLOUD
+      // 2. SCRIPT & ALPHABET
       // -------------------------------------------------------------------
-      function norm(str) {
-        return String(str || '').replace(/[.,!؟،۔"'()\-:;]+/g, '').trim().toLowerCase();
-      }
-      function lookupWord(raw) {
-        const k = norm(raw);
-        if (!k) return null;
-        const v = VOCAB.find(x => norm(x.ur) === k || norm(x.tr) === k || norm(x.tr).split(/\s*\/\s*/).includes(k));
-        if (v) return v;
-        const s = STORY_DICT.find(x => norm(x.ur) === k || norm(x.tr) === k || norm(x.tr).split(/\s*\/\s*/).includes(k));
-        if (s) return s;
-        return { ur: raw, tr: raw, en: '', ar: '', missing: true };
-      }
-      function tokenize(text, isUr) {
-        return String(text).split(/(\s+)/).map(p => {
-          if (!p.trim()) return p;
-          return `<span class="story-word" data-word="${esc(p)}" data-is-ur="${isUr ? '1' : '0'}">${esc(p)}</span>`;
-        }).join('');
-      }
+      function renderScript() {
+        document.getElementById('extra-letters-grid').innerHTML = EXTRA_LETTERS.map(l => `
+          <div class="card" style="padding:14px;text-align:center;border-color:rgba(212,154,58,0.45);">
+            <div class="urdu-text" style="font-size:38px;color:var(--emerald-deep);">${esc(l.ch)}</div>
+            <div style="font-weight:800;font-size:14px;">${esc(l.name)}</div>
+            <div style="font-size:11px;color:#8c5d12;margin-bottom:8px;">${esc(l.sound)}</div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:6px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;">
+              <span>${esc(l.exTr)}</span>
+              <button type="button" data-speak="${esc(l.exUr)}" data-roman="${esc(l.exTr)}" class="speak-btn" style="width:28px;height:28px;">${SPEAKER_SVG}</button>
+            </div>
+          </div>
+        `).join('');
 
-      let activeCloudEl = null;
-      let activeCloudData = null;
-
-      function hideCloud() {
-        document.getElementById('word-cloud').classList.add('cloud-hidden');
-        if (activeCloudEl) activeCloudEl.classList.remove('is-active');
-        activeCloudEl = null;
-        activeCloudData = null;
-      }
-
-      function openCloud(el) {
-        const raw = el.dataset.word || '';
-        const isUr = el.dataset.isUr === '1';
-        const data = lookupWord(raw);
-        if (!data) return;
-        if (activeCloudEl) activeCloudEl.classList.remove('is-active');
-        activeCloudEl = el;
-        activeCloudData = data;
-        el.classList.add('is-active');
-
-        const cloud = document.getElementById('word-cloud');
-        const body = document.getElementById('word-cloud-body');
-        const arrow = document.getElementById('word-cloud-arrow');
-
-        const canSave = data.id && VOCAB.some(x => x.id === data.id);
-        body.innerHTML = data.missing
-          ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-               <span class="${isUr ? 'urdu-text' : ''}" style="font-weight:800;font-size:${isUr ? '22px' : '15px'};">${esc(raw)}</span>
-               <div style="display:flex;gap:4px;">
-                 <button type="button" data-speak="${esc(raw)}" data-roman="${esc(raw)}" class="speak-btn" style="width:30px;height:30px;">${SPEAKER_SVG}</button>
-                 <button id="cloud-close" type="button" class="btn btn-soft" style="width:28px;height:28px;padding:0;border-radius:8px;">×</button>
-               </div>
-             </div>
-             <div style="font-size:11px;color:var(--muted);margin-top:6px;">Tap speaker to hear pronunciation.</div>`
-          : `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-               <div>
-                 <div style="font-size:15px;font-weight:800;color:var(--emerald-deep);">${esc(data.en)}</div>
-                 <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(data.tr)} · <span class="urdu-text" style="font-size:18px;color:var(--ink);">${esc(data.ur)}</span></div>
-               </div>
-               <div style="display:flex;gap:4px;flex-shrink:0;">
-                 <button type="button" data-speak="${esc(data.ur)}" data-roman="${esc(data.tr)}" class="speak-btn" style="width:30px;height:30px;">${SPEAKER_SVG}</button>
-                 <button id="cloud-close" type="button" class="btn btn-soft" style="width:28px;height:28px;padding:0;border-radius:8px;">×</button>
-               </div>
-             </div>
-             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
-               ${data.ar ? `<span class="badge badge-ar">AR: ${esc(data.ar)}</span>` : `<span style="font-size:10px;color:var(--muted);">Dictionary match</span>`}
-               ${canSave ? `<button id="cloud-save" type="button" class="btn" style="padding:3px 8px;font-size:11px;color:var(--emerald-deep);background:var(--emerald-soft);">+ Save to Vocab</button>` : ''}
-             </div>`;
-
-        cloud.classList.remove('cloud-hidden', 'arrow-top', 'arrow-bottom');
-        const r = el.getBoundingClientRect();
-        const c = cloud.getBoundingClientRect();
-        let top = r.top - c.height - 12;
-        let below = false;
-        if (top < 12) { top = r.bottom + 12; below = true; }
-        cloud.classList.add(below ? 'arrow-top' : 'arrow-bottom');
-        top = Math.max(12, Math.min(window.innerHeight - c.height - 12, top));
-        let left = r.left + r.width / 2 - c.width / 2;
-        left = Math.max(12, Math.min(window.innerWidth - c.width - 12, left));
-        cloud.style.top = Math.round(top) + 'px';
-        cloud.style.left = Math.round(left) + 'px';
-        arrow.style.left = Math.round(Math.max(14, Math.min(c.width - 26, r.left + r.width / 2 - left - 6))) + 'px';
-      }
-
-      function renderStories() {
-        document.getElementById('story-picker').innerHTML = STORIES.map(s => {
-          const active = s.id === state.activeStoryId;
-          return `<button type="button" data-sid="${esc(s.id)}" class="story-pick btn" style="flex-shrink:0;padding:8px 13px;font-size:12px;background:${active ? '#0f4c45' : '#fff'};color:${active ? '#fff' : '#475569'};border-color:${active ? '#0f4c45' : '#e5e2da'};">${esc(s.title)}</button>`;
+        document.getElementById('alphabet-grid').innerHTML = ALPHABET.map((l, i) => {
+          const active = state.selLetter.ch === l.ch;
+          return `<button type="button" data-aidx="${i}" class="alpha-btn btn urdu-text" style="aspect-ratio:1/1;padding:0;font-size:22px;background:${active ? '#0f4c45' : (l.extra ? '#fbf2e2' : '#f8f6f2')};color:${active ? '#fff' : '#1f2933'};border-color:${active ? '#0f4c45' : (l.extra ? 'rgba(212,154,58,0.5)' : '#e5e2da')};">${esc(l.ch)}</button>`;
         }).join('');
 
-        const s = STORIES.find(x => x.id === state.activeStoryId) || STORIES[0];
-        document.getElementById('story-title').textContent = s.title;
-        document.getElementById('story-level').textContent = s.level;
-        document.getElementById('story-time').textContent = s.time;
-
-        document.querySelectorAll('.story-view-btn').forEach(b => {
-          const active = b.dataset.sview === state.storyView;
-          b.style.background = active ? '#0f4c45' : 'transparent';
-          b.style.color = active ? '#fff' : '#475569';
-        });
-
-        let html = '';
-        if (state.storyView === 'urdu' || state.storyView === 'both') {
-          html += `<div style="padding:16px;border-radius:16px;background:var(--ivory);border:1px solid var(--border);"><div style="font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Urdu Script</div><div dir="rtl" class="urdu-text" style="font-size:26px;text-align:right;line-height:2.4;">${tokenize(s.ur, true)}</div></div>`;
-        }
-        if (state.storyView === 'roman' || state.storyView === 'both') {
-          html += `<div style="padding:16px;border-radius:16px;background:var(--emerald-soft);border:1px solid rgba(15,76,69,0.12);"><div style="font-size:10px;font-weight:800;color:var(--emerald-deep);text-transform:uppercase;margin-bottom:8px;">Roman Urdu</div><div style="font-size:16px;line-height:1.95;font-weight:500;">${tokenize(s.roman, false)}</div></div>`;
-        }
-        document.getElementById('story-content').innerHTML = html;
+        const s = state.selLetter;
+        document.getElementById('letter-inspector').innerHTML = `
+          <span class="badge ${s.extra ? 'badge-ar' : 'badge-em'}">${s.extra ? 'Extra Urdu Letter' : 'Shared with Arabic'}</span>
+          <div class="urdu-text" style="font-size:74px;color:var(--emerald-deep);line-height:1.8;">${esc(s.ch)}</div>
+          <div style="font-size:20px;font-weight:800;">${esc(s.name)}</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">Sound: <strong>${esc(s.sound)}</strong></div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+            <span style="font-size:13px;font-weight:700;">${esc(s.exUr)} · ${esc(s.exTr)}</span>
+            <button type="button" data-speak="${esc(s.exUr)}" data-roman="${esc(s.exTr)}" class="speak-btn">${SPEAKER_SVG}</button>
+          </div>
+        `;
       }
 
       // -------------------------------------------------------------------
-      // TAB 3: ESSENTIALS & DIALOGUES
+      // 3. GRAMMAR & SOV BUILDER
+      // -------------------------------------------------------------------
+      function renderBuilder() {
+        const chip = (items, sel, grp, fn) => items.map((x, i) => `
+          <button type="button" data-bgrp="${grp}" data-bidx="${i}" class="b-chip btn" style="width:100%;justify-content:space-between;padding:9px 12px;font-size:13px;background:${i === sel ? '#0f4c45' : '#f8f6f2'};color:${i === sel ? '#fff' : '#1f2933'};border-color:${i === sel ? '#0f4c45' : '#e5e2da'};">${fn(x)}</button>
+        `).join('');
+
+        document.getElementById('b-subjects').innerHTML = chip(B_SUB, state.builder.s, 's', x => `<span>${esc(x.tr)} (${esc(x.en)})</span><span class="urdu-text" style="font-size:18px;">${esc(x.ur)}</span>`);
+        document.getElementById('b-objects').innerHTML = chip(B_OBJ, state.builder.o, 'o', x => `<span>${esc(x.tr)} (${esc(x.en)})</span><span class="urdu-text" style="font-size:18px;">${esc(x.ur)}</span>`);
+        document.getElementById('b-verbs').innerHTML = chip(B_VRB, state.builder.v, 'v', x => `<span>${esc(x.en)}</span><span class="urdu-text" style="font-size:18px;">${esc(x.main[0])}</span>`);
+
+        const s = B_SUB[state.builder.s];
+        const o = B_OBJ[state.builder.o];
+        const v = B_VRB[state.builder.v];
+        const pair = s.form === 'pl' ? v.pl : (s.form === 'sg' ? v.sg : v.main);
+        const ur = `${s.ur} ${o.ur} ${pair[0]}۔`;
+        const tr = `${s.tr} ${o.tr} ${pair[1]}.`;
+        const en = `${s.en} ${v.en}${s.form === 'sg' ? 's' : ''} ${o.en}.`;
+
+        document.getElementById('b-out-ur').textContent = ur;
+        document.getElementById('b-out-tr').textContent = tr;
+        document.getElementById('b-out-en').textContent = en;
+        const sp = document.getElementById('b-speak-btn');
+        sp.dataset.speak = ur;
+        sp.dataset.roman = tr;
+        sp.innerHTML = SPEAKER_SVG;
+      }
+
+      // -------------------------------------------------------------------
+      // 4. ESSENTIALS & DIALOGUES
       // -------------------------------------------------------------------
       function renderEssentials() {
         const groups = ['All', ...new Set(PHRASES.map(p => p.grp))];
@@ -1714,70 +1938,249 @@
       }
 
       // -------------------------------------------------------------------
-      // TAB 4: SCRIPT & ALPHABET
+      // 5. DICTIONARY (OFFLINE + MYMEMORY ONLINE FALLBACK)
       // -------------------------------------------------------------------
-      function renderScript() {
-        document.getElementById('extra-letters-grid').innerHTML = EXTRA_LETTERS.map(l => `
-          <div class="card" style="padding:14px;text-align:center;border-color:rgba(212,154,58,0.45);">
-            <div class="urdu-text" style="font-size:38px;color:var(--emerald-deep);">${esc(l.ch)}</div>
-            <div style="font-weight:800;font-size:14px;">${esc(l.name)}</div>
-            <div style="font-size:11px;color:#8c5d12;margin-bottom:8px;">${esc(l.sound)}</div>
-            <div style="display:flex;align-items:center;justify-content:center;gap:6px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;">
-              <span>${esc(l.exTr)}</span>
-              <button type="button" data-speak="${esc(l.exUr)}" data-roman="${esc(l.exTr)}" class="speak-btn" style="width:28px;height:28px;">${SPEAKER_SVG}</button>
-            </div>
-          </div>
-        `).join('');
+      function getAllOfflineDict() {
+        const seen = new Set();
+        const out = [];
+        [...VOCAB, ...STORY_DICT].forEach(item => {
+          const key = norm(item.ur) + '|' + norm(item.tr);
+          if (!seen.has(key)) {
+            seen.add(key);
+            out.push({
+              cat: item.cat || 'Story Word',
+              ur: item.ur,
+              tr: item.tr,
+              en: item.en,
+              ar: item.ar || '',
+            });
+          }
+        });
+        return out;
+      }
 
-        document.getElementById('alphabet-grid').innerHTML = ALPHABET.map((l, i) => {
-          const active = state.selLetter.ch === l.ch;
-          return `<button type="button" data-aidx="${i}" class="alpha-btn btn urdu-text" style="aspect-ratio:1/1;padding:0;font-size:22px;background:${active ? '#0f4c45' : (l.extra ? '#fbf2e2' : '#f8f6f2')};color:${active ? '#fff' : '#1f2933'};border-color:${active ? '#0f4c45' : (l.extra ? 'rgba(212,154,58,0.5)' : '#e5e2da')};">${esc(l.ch)}</button>`;
+      function renderDictionary() {
+        const q = state.dictQuery.trim().toLowerCase();
+        const all = getAllOfflineDict();
+        const list = q
+          ? all.filter(w => `${w.ur} ${w.tr} ${w.en} ${w.ar}`.toLowerCase().includes(q))
+          : all.slice(0, 24);
+        const grid = document.getElementById('dict-results');
+        const empty = document.getElementById('dict-empty');
+        if (!list.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+        grid.innerHTML = list.map(w => {
+          const inVocab = VOCAB.some(v => norm(v.ur) === norm(w.ur) && norm(v.en) === norm(w.en));
+          return `
+            <article class="card" style="padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <span class="badge badge-cat">${esc(w.cat)}</span>
+                  <span class="badge badge-em">Local</span>
+                </div>
+                <button type="button" data-speak="${esc(w.ur)}" data-roman="${esc(w.tr)}" class="speak-btn" style="width:30px;height:30px;" aria-label="Pronounce ${esc(w.tr)}">${SPEAKER_SVG}</button>
+              </div>
+              <div style="text-align:center;padding:4px 0;">
+                <div class="urdu-text" style="font-size:28px;color:var(--emerald-deep);">${esc(w.ur)}</div>
+                <div style="font-size:13px;font-weight:700;color:var(--amber-warm);">${esc(w.tr)}</div>
+                <div style="font-size:14px;font-weight:700;margin-top:2px;">${esc(w.en)}</div>
+                ${w.ar ? `<span class="badge badge-ar" style="margin-top:6px;">AR: ${esc(w.ar)}</span>` : ''}
+              </div>
+              <button type="button" data-save-dict="${esc(w.ur)}" data-tr="${esc(w.tr)}" data-en="${esc(w.en)}" data-ar="${esc(w.ar)}" class="btn ${inVocab ? 'btn-soft' : 'btn-primary'}" style="width:100%;padding:7px;font-size:11px;">
+                ${inVocab ? '✓ In My Vocab' : '+ Save to My Vocab'}
+              </button>
+            </article>
+          `;
+        }).join('');
+      }
+
+      async function runOnlineLookup(query) {
+        const q = String(query || '').trim();
+        const status = document.getElementById('dict-status');
+        const box = document.getElementById('dict-online-result');
+        if (!q) {
+          toast('Type an Urdu or English word first.');
+          return;
+        }
+        status.textContent = `Looking up "${q}" online...`;
+        box.classList.add('hidden');
+        try {
+          const isUrdu = /[\u0600-\u06FF]/.test(q);
+          const pair = isUrdu ? 'ur|en' : 'en|ur';
+          const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${pair}`);
+          if (!res.ok) throw new Error('Network unavailable');
+          const data = await res.json();
+          const translated = data && data.responseData && data.responseData.translatedText;
+          if (!translated) throw new Error('No translation found');
+
+          const urWord = isUrdu ? q : translated;
+          const enWord = isUrdu ? translated : q;
+          const trWord = isUrdu ? q : translated;
+
+          box.innerHTML = `
+            <div class="card" style="padding:16px;border-color:rgba(212,154,58,0.6);background:var(--amber-soft);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <span class="badge badge-ar">MyMemory · Online Result</span>
+                <button type="button" data-speak="${esc(urWord)}" data-roman="${esc(enWord)}" class="speak-btn" style="width:32px;height:32px;">${SPEAKER_SVG}</button>
+              </div>
+              <div class="urdu-text" style="font-size:32px;color:var(--emerald-deep);">${esc(urWord)}</div>
+              <div style="font-size:16px;font-weight:800;margin-top:4px;">${esc(enWord)}</div>
+              <button type="button" data-save-dict="${esc(urWord)}" data-tr="${esc(trWord)}" data-en="${esc(enWord)}" data-ar="" class="btn btn-primary" style="margin-top:12px;padding:8px 14px;font-size:12px;">+ Save to My Vocab</button>
+            </div>
+          `;
+          box.classList.remove('hidden');
+          status.textContent = `Found online result for "${q}" (MyMemory).`;
+        } catch (err) {
+          status.textContent = 'Offline or lookup unavailable — showing built-in dictionary (Local).';
+          toast('Online lookup unavailable offline.');
+        }
+      }
+
+      function saveWordToCustomVocab(ur, tr, en, ar) {
+        if (!ur || !en) return;
+        const exists = VOCAB.some(v => norm(v.ur) === norm(ur) && norm(v.en) === norm(en));
+        if (exists) {
+          toast('Already in your Vocabulary Hub.');
+          return;
+        }
+        const entry = {
+          id: 'c_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          cat: 'Saved Custom',
+          ur: ur,
+          tr: tr || ur,
+          en: en,
+          ar: ar || '',
+        };
+        const ex = getVocabExample(entry);
+        entry.exUr = ex.exUr;
+        entry.exRom = ex.exRom;
+        VOCAB.push(entry);
+        state.customVocab.push(entry);
+        state.starred.push(entry.id);
+        persist();
+        syncHeader();
+        renderVocabCats();
+        renderVocab();
+        renderDictionary();
+        toast('Saved to My Vocab!');
+      }
+
+      // -------------------------------------------------------------------
+      // 6. STORIES (READ-ONLY) & FLOATING WORD CLOUD
+      // -------------------------------------------------------------------
+      function lookupWord(raw) {
+        const k = norm(raw);
+        if (!k) return null;
+        const v = VOCAB.find(x => norm(x.ur) === k || norm(x.tr) === k || norm(x.tr).split(/\s*\/\s*/).includes(k));
+        if (v) return v;
+        const s = STORY_DICT.find(x => norm(x.ur) === k || norm(x.tr) === k || norm(x.tr).split(/\s*\/\s*/).includes(k));
+        if (s) return s;
+        return { ur: raw, tr: raw, en: '', ar: '', missing: true };
+      }
+
+      function tokenize(text, isUr) {
+        return String(text).split(/(\s+)/).map(p => {
+          if (!p.trim()) return p;
+          return `<span class="story-word" data-action="word-cloud" data-word="${esc(p)}" data-is-ur="${isUr ? '1' : '0'}">${esc(p)}</span>`;
+        }).join('');
+      }
+
+      let activeCloudEl = null;
+      let activeCloudData = null;
+
+      function hideCloud() {
+        document.getElementById('word-cloud').classList.add('cloud-hidden');
+        if (activeCloudEl) activeCloudEl.classList.remove('is-active');
+        activeCloudEl = null;
+        activeCloudData = null;
+      }
+
+      function openCloud(el) {
+        const raw = el.dataset.word || '';
+        const isUr = el.dataset.isUr === '1';
+        const data = lookupWord(raw);
+        if (!data) return;
+        if (activeCloudEl) activeCloudEl.classList.remove('is-active');
+        activeCloudEl = el;
+        activeCloudData = data;
+        el.classList.add('is-active');
+
+        const cloud = document.getElementById('word-cloud');
+        const body = document.getElementById('word-cloud-body');
+        const arrow = document.getElementById('word-cloud-arrow');
+
+        body.innerHTML = data.missing
+          ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+               <span class="${isUr ? 'urdu-text' : ''}" style="font-weight:800;font-size:${isUr ? '22px' : '15px'};">${esc(raw)}</span>
+               <div style="display:flex;gap:4px;">
+                 <button type="button" data-speak="${esc(raw)}" data-roman="${esc(raw)}" class="speak-btn" style="width:30px;height:30px;">${SPEAKER_SVG}</button>
+                 <button id="cloud-close" type="button" class="btn btn-soft" style="width:28px;height:28px;padding:0;border-radius:8px;">×</button>
+               </div>
+             </div>
+             <div style="font-size:11px;color:var(--muted);margin-top:6px;">Tap speaker to hear pronunciation.</div>`
+          : `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+               <div>
+                 <div style="font-size:15px;font-weight:800;color:var(--emerald-deep);">${esc(data.en)}</div>
+                 <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(data.tr)} · <span class="urdu-text" style="font-size:18px;color:var(--ink);">${esc(data.ur)}</span></div>
+               </div>
+               <div style="display:flex;gap:4px;flex-shrink:0;">
+                 <button type="button" data-speak="${esc(data.ur)}" data-roman="${esc(data.tr)}" class="speak-btn" style="width:30px;height:30px;">${SPEAKER_SVG}</button>
+                 <button id="cloud-close" type="button" class="btn btn-soft" style="width:28px;height:28px;padding:0;border-radius:8px;">×</button>
+               </div>
+             </div>
+             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
+               ${data.ar ? `<span class="badge badge-ar">AR: ${esc(data.ar)}</span>` : `<span style="font-size:10px;color:var(--muted);">Local match</span>`}
+               <button id="cloud-save" type="button" class="btn" style="padding:3px 8px;font-size:11px;color:var(--emerald-deep);background:var(--emerald-soft);">+ Save to Vocab</button>
+             </div>`;
+
+        cloud.classList.remove('cloud-hidden', 'arrow-top', 'arrow-bottom');
+        const r = el.getBoundingClientRect();
+        const c = cloud.getBoundingClientRect();
+        let top = r.top - c.height - 12;
+        let below = false;
+        if (top < 12) { top = r.bottom + 12; below = true; }
+        cloud.classList.add(below ? 'arrow-top' : 'arrow-bottom');
+        top = Math.max(12, Math.min(window.innerHeight - c.height - 12, top));
+        let left = r.left + r.width / 2 - c.width / 2;
+        left = Math.max(12, Math.min(window.innerWidth - c.width - 12, left));
+        cloud.style.top = Math.round(top) + 'px';
+        cloud.style.left = Math.round(left) + 'px';
+        arrow.style.left = Math.round(Math.max(14, Math.min(c.width - 26, r.left + r.width / 2 - left - 6))) + 'px';
+      }
+
+      function renderStories() {
+        document.getElementById('story-picker').innerHTML = STORIES.map(s => {
+          const active = s.id === state.activeStoryId;
+          return `<button type="button" data-sid="${esc(s.id)}" class="story-pick btn" style="flex-shrink:0;padding:8px 13px;font-size:12px;background:${active ? '#0f4c45' : '#fff'};color:${active ? '#fff' : '#475569'};border-color:${active ? '#0f4c45' : '#e5e2da'};">${esc(s.title)}</button>`;
         }).join('');
 
-        const s = state.selLetter;
-        document.getElementById('letter-inspector').innerHTML = `
-          <span class="badge ${s.extra ? 'badge-ar' : 'badge-em'}">${s.extra ? 'Extra Urdu Letter' : 'Shared with Arabic'}</span>
-          <div class="urdu-text" style="font-size:74px;color:var(--emerald-deep);line-height:1.8;">${esc(s.ch)}</div>
-          <div style="font-size:20px;font-weight:800;">${esc(s.name)}</div>
-          <div style="font-size:13px;color:var(--muted);margin-top:4px;">Sound: <strong>${esc(s.sound)}</strong></div>
-          <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
-            <span style="font-size:13px;font-weight:700;">${esc(s.exUr)} · ${esc(s.exTr)}</span>
-            <button type="button" data-speak="${esc(s.exUr)}" data-roman="${esc(s.exTr)}" class="speak-btn">${SPEAKER_SVG}</button>
-          </div>
-        `;
+        const s = STORIES.find(x => x.id === state.activeStoryId) || STORIES[0];
+        document.getElementById('story-title').textContent = s.title;
+        document.getElementById('story-level').textContent = s.level;
+        document.getElementById('story-time').textContent = s.time;
+
+        document.querySelectorAll('.story-view-btn').forEach(b => {
+          const active = b.dataset.sview === state.storyView;
+          b.style.background = active ? '#0f4c45' : 'transparent';
+          b.style.color = active ? '#fff' : '#475569';
+        });
+
+        let html = '';
+        if (state.storyView === 'urdu' || state.storyView === 'both') {
+          html += `<div style="padding:16px;border-radius:16px;background:var(--ivory);border:1px solid var(--border);"><div style="font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Urdu Script</div><div dir="rtl" class="urdu-text" style="font-size:26px;text-align:right;line-height:2.4;">${tokenize(s.ur, true)}</div></div>`;
+        }
+        if (state.storyView === 'roman' || state.storyView === 'both') {
+          html += `<div style="padding:16px;border-radius:16px;background:var(--emerald-soft);border:1px solid rgba(15,76,69,0.12);"><div style="font-size:10px;font-weight:800;color:var(--emerald-deep);text-transform:uppercase;margin-bottom:8px;">Roman Urdu</div><div style="font-size:16px;line-height:1.95;font-weight:500;">${tokenize(s.roman, false)}</div></div>`;
+        }
+        document.getElementById('story-content').innerHTML = html;
       }
 
       // -------------------------------------------------------------------
-      // TAB 5: GRAMMAR & SOV BUILDER
-      // -------------------------------------------------------------------
-      function renderBuilder() {
-        const chip = (items, sel, grp, fn) => items.map((x, i) => `
-          <button type="button" data-bgrp="${grp}" data-bidx="${i}" class="b-chip btn" style="width:100%;justify-content:space-between;padding:9px 12px;font-size:13px;background:${i === sel ? '#0f4c45' : '#f8f6f2'};color:${i === sel ? '#fff' : '#1f2933'};border-color:${i === sel ? '#0f4c45' : '#e5e2da'};">${fn(x)}</button>
-        `).join('');
-
-        document.getElementById('b-subjects').innerHTML = chip(B_SUB, state.builder.s, 's', x => `<span>${esc(x.tr)} (${esc(x.en)})</span><span class="urdu-text" style="font-size:18px;">${esc(x.ur)}</span>`);
-        document.getElementById('b-objects').innerHTML = chip(B_OBJ, state.builder.o, 'o', x => `<span>${esc(x.tr)} (${esc(x.en)})</span><span class="urdu-text" style="font-size:18px;">${esc(x.ur)}</span>`);
-        document.getElementById('b-verbs').innerHTML = chip(B_VRB, state.builder.v, 'v', x => `<span>${esc(x.en)}</span><span class="urdu-text" style="font-size:18px;">${esc(x.main[0])}</span>`);
-
-        const s = B_SUB[state.builder.s];
-        const o = B_OBJ[state.builder.o];
-        const v = B_VRB[state.builder.v];
-        const pair = s.form === 'pl' ? v.pl : (s.form === 'sg' ? v.sg : v.main);
-        const ur = `${s.ur} ${o.ur} ${pair[0]}۔`;
-        const tr = `${s.tr} ${o.tr} ${pair[1]}.`;
-        const en = `${s.en} ${v.en}${s.form === 'sg' ? 's' : ''} ${o.en}.`;
-
-        document.getElementById('b-out-ur').textContent = ur;
-        document.getElementById('b-out-tr').textContent = tr;
-        document.getElementById('b-out-en').textContent = en;
-        const sp = document.getElementById('b-speak-btn');
-        sp.dataset.speak = ur;
-        sp.dataset.roman = tr;
-        sp.innerHTML = SPEAKER_SVG;
-      }
-
-      // -------------------------------------------------------------------
-      // TAB 6: QUIZ ARENA
+      // 7. QUIZ ARENA
       // -------------------------------------------------------------------
       function updateQuizStats() {
         document.getElementById('quiz-best').textContent = state.quiz.best;
@@ -1840,14 +2243,22 @@
       }
 
       // -------------------------------------------------------------------
-      // EVENT DELEGATION & LISTENERS
+      // EVENT LISTENERS (ZERO INLINE HANDLERS)
       // -------------------------------------------------------------------
       document.getElementById('toggle-nastaliq').addEventListener('click', () => { state.script = 'nastaliq'; syncHeader(); persist(); });
       document.getElementById('toggle-naskh').addEventListener('click', () => { state.script = 'naskh'; syncHeader(); persist(); });
 
       document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
-      // Audio modal
+      function syncAudioModeBtns() {
+        ['auto', 'urdu', 'roman'].forEach(m => {
+          const btn = document.getElementById('pmode-' + m);
+          const active = state.audio.mode === m;
+          btn.style.background = active ? '#0f4c45' : '#f1efe9';
+          btn.style.color = active ? '#fff' : '#334155';
+        });
+      }
+
       document.getElementById('open-audio-modal').addEventListener('click', () => {
         AudioManager.loadVoices();
         AudioManager.populateVoiceSelect();
@@ -1856,25 +2267,14 @@
         document.getElementById('rate-val').textContent = state.audio.rate + 'x';
         document.getElementById('pitch-slider').value = state.audio.pitch;
         document.getElementById('pitch-val').textContent = state.audio.pitch;
-        const isUr = state.audio.mode === 'urdu';
-        document.getElementById('pmode-urdu').style.background = isUr ? '#0f4c45' : '#f1efe9';
-        document.getElementById('pmode-urdu').style.color = isUr ? '#fff' : '#334155';
-        document.getElementById('pmode-roman').style.background = !isUr ? '#0f4c45' : '#f1efe9';
-        document.getElementById('pmode-roman').style.color = !isUr ? '#fff' : '#334155';
+        syncAudioModeBtns();
         document.getElementById('audio-modal').classList.remove('hidden');
       });
       document.getElementById('close-audio-modal').addEventListener('click', () => document.getElementById('audio-modal').classList.add('hidden'));
       document.getElementById('voice-select').addEventListener('change', e => { state.audio.voiceURI = e.target.value; persist(); });
-      document.getElementById('pmode-urdu').addEventListener('click', () => {
-        state.audio.mode = 'urdu'; persist();
-        document.getElementById('pmode-urdu').style.background = '#0f4c45'; document.getElementById('pmode-urdu').style.color = '#fff';
-        document.getElementById('pmode-roman').style.background = '#f1efe9'; document.getElementById('pmode-roman').style.color = '#334155';
-      });
-      document.getElementById('pmode-roman').addEventListener('click', () => {
-        state.audio.mode = 'roman'; persist();
-        document.getElementById('pmode-roman').style.background = '#0f4c45'; document.getElementById('pmode-roman').style.color = '#fff';
-        document.getElementById('pmode-urdu').style.background = '#f1efe9'; document.getElementById('pmode-urdu').style.color = '#334155';
-      });
+      document.getElementById('pmode-auto').addEventListener('click', () => { state.audio.mode = 'auto'; persist(); syncAudioModeBtns(); });
+      document.getElementById('pmode-urdu').addEventListener('click', () => { state.audio.mode = 'urdu'; persist(); syncAudioModeBtns(); });
+      document.getElementById('pmode-roman').addEventListener('click', () => { state.audio.mode = 'roman'; persist(); syncAudioModeBtns(); });
       document.getElementById('rate-slider').addEventListener('input', e => {
         state.audio.rate = Number(e.target.value);
         document.getElementById('rate-val').textContent = state.audio.rate + 'x';
@@ -1889,19 +2289,20 @@
         AudioManager.speak('السلام علیکم', 'Assalām-o-Alaikum', e.currentTarget);
       });
 
-      // Data modal
-      document.getElementById('open-data-modal').addEventListener('click', () => document.getElementById('data-modal').classList.remove('hidden'));
-      document.getElementById('close-data-modal').addEventListener('click', () => document.getElementById('data-modal').classList.add('hidden'));
       document.getElementById('export-btn').addEventListener('click', () => {
         try {
-          const blob = new Blob([JSON.stringify({ script: state.script, learned: state.learned, starred: state.starred, quiz: state.quiz, audio: state.audio }, null, 2)], { type: 'application/json' });
+          const payload = { script: state.script, customVocab: state.customVocab, learned: state.learned, starred: state.starred, quiz: state.quiz, audio: state.audio };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
-          a.href = url; a.download = 'lughat-progress.json'; a.click();
+          a.href = url;
+          a.download = 'lughat-progress.json';
+          a.click();
           URL.revokeObjectURL(url);
           toast('Progress exported!');
         } catch (e) { toast('Export failed on this device.'); }
       });
+
       document.getElementById('import-input').addEventListener('change', e => {
         const file = e.target.files[0];
         if (!file) return;
@@ -1911,30 +2312,49 @@
             const parsed = JSON.parse(String(reader.result));
             if (Array.isArray(parsed.learned)) state.learned = parsed.learned;
             if (Array.isArray(parsed.starred)) state.starred = parsed.starred;
-            if (parsed.script) state.script = parsed.script;
-            persist(); syncHeader(); renderVocab(); updateQuizStats();
+            if (Array.isArray(parsed.customVocab)) {
+              state.customVocab = parsed.customVocab;
+              state.customVocab.forEach(cw => {
+                if (cw && cw.id && !VOCAB.some(v => v.id === cw.id)) {
+                  const ex = getVocabExample(cw);
+                  cw.exUr = cw.exUr || ex.exUr;
+                  cw.exRom = cw.exRom || ex.exRom;
+                  VOCAB.push(cw);
+                }
+              });
+            }
+            if (parsed.script === 'naskh' || parsed.script === 'nastaliq') state.script = parsed.script;
+            persist(); syncHeader(); renderVocabCats(); renderVocab(); renderDictionary(); updateQuizStats();
             toast('Progress imported!');
-            document.getElementById('data-modal').classList.add('hidden');
+            document.getElementById('audio-modal').classList.add('hidden');
           } catch (err) { toast('Invalid JSON file.'); }
         };
         reader.readAsText(file);
       });
+
       document.getElementById('reset-btn').addEventListener('click', () => {
-        state.learned = []; state.starred = [];
-        state.quiz.streak = 0; state.quiz.best = 0; state.quiz.correct = 0; state.quiz.total = 0;
+        state.learned = [];
+        state.starred = [];
+        state.quiz.streak = 0;
+        state.quiz.best = 0;
+        state.quiz.correct = 0;
+        state.quiz.total = 0;
         persist(); syncHeader(); renderVocab(); updateQuizStats();
-        document.getElementById('data-modal').classList.add('hidden');
+        document.getElementById('audio-modal').classList.add('hidden');
         toast('All progress reset.');
       });
 
-      // Vocab events
       document.getElementById('view-grid-btn').addEventListener('click', () => setVocabView('grid'));
       document.getElementById('view-flash-btn').addEventListener('click', () => setVocabView('flash'));
       document.getElementById('vocab-search').addEventListener('input', e => { state.search = e.target.value; renderVocab(); });
       document.getElementById('vocab-status').addEventListener('change', e => { state.statusFilter = e.target.value; renderVocab(); });
       document.getElementById('vocab-cats').addEventListener('click', e => {
-        const b = e.target.closest('.cat-pill'); if (!b) return;
-        state.category = b.dataset.cat; state.flashIdx = 0; renderVocabCats(); renderVocab();
+        const b = e.target.closest('.cat-pill');
+        if (!b) return;
+        state.category = b.dataset.cat;
+        state.flashIdx = 0;
+        renderVocabCats();
+        renderVocab();
       });
       document.getElementById('vocab-grid').addEventListener('click', e => {
         const l = e.target.closest('[data-learn]');
@@ -1942,7 +2362,8 @@
           const id = l.dataset.learn;
           const i = state.learned.indexOf(id);
           if (i >= 0) state.learned.splice(i, 1); else state.learned.push(id);
-          persist(); syncHeader(); renderVocab(); return;
+          persist(); syncHeader(); renderVocab();
+          return;
         }
         const st = e.target.closest('[data-star]');
         if (st) {
@@ -1953,55 +2374,68 @@
         }
       });
 
-      // Flashcards
+      document.getElementById('fc-filter').addEventListener('change', e => {
+        state.fcFilter = e.target.value;
+        state.flashIdx = 0;
+        document.getElementById('fc-inner').classList.remove('is-flipped');
+        state.flashDeck = buildFlashDeck();
+        renderFlashcard();
+      });
+      document.getElementById('fc-shuffle').addEventListener('click', e => {
+        state.fcShuffle = !state.fcShuffle;
+        e.currentTarget.style.background = state.fcShuffle ? '#0f4c45' : '';
+        e.currentTarget.style.color = state.fcShuffle ? '#fff' : '';
+        state.flashIdx = 0;
+        document.getElementById('fc-inner').classList.remove('is-flipped');
+        state.flashDeck = buildFlashDeck();
+        renderFlashcard();
+      });
       document.getElementById('fc-flip-area').addEventListener('click', e => {
-        if (e.target.closest('.speak-btn')) return;
+        if (e.target.closest('.speak-btn') || e.target.closest('[data-action="word-cloud"]') || e.target.closest('.story-word')) return;
         document.getElementById('fc-inner').classList.toggle('is-flipped');
       });
       document.getElementById('fc-prev').addEventListener('click', () => {
         state.flashIdx = (state.flashIdx - 1 + state.flashDeck.length) % state.flashDeck.length;
-        document.getElementById('fc-inner').classList.remove('is-flipped'); renderFlashcard();
+        document.getElementById('fc-inner').classList.remove('is-flipped');
+        renderFlashcard();
       });
       document.getElementById('fc-next').addEventListener('click', () => {
         state.flashIdx = (state.flashIdx + 1) % state.flashDeck.length;
-        document.getElementById('fc-inner').classList.remove('is-flipped'); renderFlashcard();
+        document.getElementById('fc-inner').classList.remove('is-flipped');
+        renderFlashcard();
+      });
+      document.getElementById('fc-still').addEventListener('click', () => {
+        const w = state.flashDeck[state.flashIdx];
+        if (!w) return;
+        const i = state.learned.indexOf(w.id);
+        if (i >= 0) state.learned.splice(i, 1);
+        persist(); syncHeader();
+        state.flashIdx = (state.flashIdx + 1) % state.flashDeck.length;
+        document.getElementById('fc-inner').classList.remove('is-flipped');
+        renderVocab();
       });
       document.getElementById('fc-learn').addEventListener('click', () => {
-        const w = state.flashDeck[state.flashIdx]; if (!w) return;
-        const i = state.learned.indexOf(w.id);
-        if (i >= 0) state.learned.splice(i, 1); else state.learned.push(w.id);
-        persist(); syncHeader(); renderVocab();
+        const w = state.flashDeck[state.flashIdx];
+        if (!w) return;
+        if (!state.learned.includes(w.id)) state.learned.push(w.id);
+        persist(); syncHeader();
+        state.flashIdx = (state.flashIdx + 1) % state.flashDeck.length;
+        document.getElementById('fc-inner').classList.remove('is-flipped');
+        renderVocab();
       });
 
-      // Stories
-      document.getElementById('story-picker').addEventListener('click', e => {
-        const b = e.target.closest('.story-pick'); if (!b) return;
-        state.activeStoryId = b.dataset.sid; hideCloud(); renderStories();
-      });
-      document.querySelectorAll('.story-view-btn').forEach(b => b.addEventListener('click', () => {
-        state.storyView = b.dataset.sview; hideCloud(); renderStories();
-      }));
-
-      // Essentials
-      document.getElementById('phrase-group-pills').addEventListener('click', e => {
-        const b = e.target.closest('.pgrp-btn'); if (!b) return;
-        state.phraseGroup = b.dataset.pgrp; renderEssentials();
-      });
-      document.getElementById('dialogue-tabs').addEventListener('click', e => {
-        const b = e.target.closest('.dlg-btn'); if (!b) return;
-        state.activeDlgId = b.dataset.did; renderEssentials();
-      });
-
-      // Script
       document.getElementById('alphabet-grid').addEventListener('click', e => {
-        const b = e.target.closest('.alpha-btn'); if (!b) return;
-        state.selLetter = ALPHABET[Number(b.dataset.aidx)] || ALPHABET[0]; renderScript();
+        const b = e.target.closest('.alpha-btn');
+        if (!b) return;
+        state.selLetter = ALPHABET[Number(b.dataset.aidx)] || ALPHABET[0];
+        renderScript();
       });
 
-      // Builder
       document.getElementById('tab-grammar').addEventListener('click', e => {
-        const b = e.target.closest('.b-chip'); if (!b) return;
-        state.builder[b.dataset.bgrp] = Number(b.dataset.bidx); renderBuilder();
+        const b = e.target.closest('.b-chip');
+        if (!b) return;
+        state.builder[b.dataset.bgrp] = Number(b.dataset.bidx);
+        renderBuilder();
       });
       document.getElementById('b-random-btn').addEventListener('click', () => {
         state.builder.s = Math.floor(Math.random() * B_SUB.length);
@@ -2010,13 +2444,58 @@
         renderBuilder();
       });
 
-      // Quiz
+      document.getElementById('phrase-group-pills').addEventListener('click', e => {
+        const b = e.target.closest('.pgrp-btn');
+        if (!b) return;
+        state.phraseGroup = b.dataset.pgrp;
+        renderEssentials();
+      });
+      document.getElementById('dialogue-tabs').addEventListener('click', e => {
+        const b = e.target.closest('.dlg-btn');
+        if (!b) return;
+        state.activeDlgId = b.dataset.did;
+        renderEssentials();
+      });
+
+      document.getElementById('dict-search').addEventListener('input', e => {
+        state.dictQuery = e.target.value;
+        document.getElementById('dict-online-result').classList.add('hidden');
+        document.getElementById('dict-status').textContent = state.dictQuery
+          ? `Showing built-in matches for "${state.dictQuery}" (Local).`
+          : 'Ready — showing built-in dictionary (Local).';
+        renderDictionary();
+      });
+      document.getElementById('dict-online-btn').addEventListener('click', () => {
+        runOnlineLookup(document.getElementById('dict-search').value);
+      });
+      document.getElementById('tab-dictionary').addEventListener('click', e => {
+        const saveBtn = e.target.closest('[data-save-dict]');
+        if (!saveBtn) return;
+        saveWordToCustomVocab(saveBtn.dataset.saveDict, saveBtn.dataset.tr, saveBtn.dataset.en, saveBtn.dataset.ar);
+      });
+
+      document.getElementById('story-picker').addEventListener('click', e => {
+        const b = e.target.closest('.story-pick');
+        if (!b) return;
+        state.activeStoryId = b.dataset.sid;
+        hideCloud();
+        renderStories();
+      });
+      document.querySelectorAll('.story-view-btn').forEach(b => b.addEventListener('click', () => {
+        state.storyView = b.dataset.sview;
+        hideCloud();
+        renderStories();
+      }));
+
       document.getElementById('quiz-modes').addEventListener('click', e => {
-        const b = e.target.closest('.qmode-btn'); if (!b) return;
-        state.quiz.mode = b.dataset.qmode; nextQuiz();
+        const b = e.target.closest('.qmode-btn');
+        if (!b) return;
+        state.quiz.mode = b.dataset.qmode;
+        nextQuiz();
       });
       document.getElementById('quiz-options').addEventListener('click', e => {
-        const b = e.target.closest('.qopt-btn'); if (!b || state.quiz.answered) return;
+        const b = e.target.closest('.qopt-btn');
+        if (!b || state.quiz.answered) return;
         state.quiz.answered = true;
         const { target } = state.quiz.current;
         const ok = b.dataset.qopt === target.id;
@@ -2028,7 +2507,8 @@
         } else {
           state.quiz.streak = 0;
         }
-        persist(); updateQuizStats();
+        persist();
+        updateQuizStats();
 
         const fb = document.getElementById('quiz-feedback');
         fb.style.background = ok ? '#e7f2f0' : '#fef2f2';
@@ -2039,7 +2519,7 @@
       });
       document.getElementById('quiz-next-btn').addEventListener('click', nextQuiz);
 
-      // Global delegation for Speaker, Story Words, and Cloud actions
+      // Global delegation: Speaker buttons & Floating Word Cloud
       document.addEventListener('click', e => {
         const sp = e.target.closest('.speak-btn');
         if (sp) {
@@ -2047,18 +2527,38 @@
           AudioManager.speak(sp.dataset.speak, sp.dataset.roman, sp);
           return;
         }
-        if (e.target.id === 'cloud-close') { hideCloud(); return; }
-        if (e.target.id === 'cloud-save' && activeCloudData && activeCloudData.id) {
-          if (!state.starred.includes(activeCloudData.id)) state.starred.push(activeCloudData.id);
-          persist(); renderVocab(); toast('Saved to Vocab!'); hideCloud(); return;
+        if (e.target.id === 'cloud-close') {
+          hideCloud();
+          return;
         }
-        const word = e.target.closest('.story-word');
-        if (word) { e.stopPropagation(); openCloud(word); return; }
+        if (e.target.id === 'cloud-save' && activeCloudData) {
+          if (activeCloudData.id && VOCAB.some(v => v.id === activeCloudData.id)) {
+            if (!state.starred.includes(activeCloudData.id)) state.starred.push(activeCloudData.id);
+            persist();
+            renderVocab();
+            toast('Saved to Vocab!');
+          } else if (activeCloudData.en) {
+            saveWordToCustomVocab(activeCloudData.ur, activeCloudData.tr, activeCloudData.en, activeCloudData.ar);
+          }
+          hideCloud();
+          return;
+        }
+        const word = e.target.closest('[data-action="word-cloud"], .story-word');
+        if (word) {
+          e.stopPropagation();
+          openCloud(word);
+          return;
+        }
         if (!e.target.closest('#word-cloud')) hideCloud();
       });
 
       window.addEventListener('scroll', hideCloud, { passive: true });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') hideCloud(); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          hideCloud();
+          document.getElementById('audio-modal').classList.add('hidden');
+        }
+      });
 
       // INIT
       AudioManager.init();
@@ -2067,10 +2567,11 @@
       setVocabView('grid');
       renderVocabCats();
       renderVocab();
-      renderStories();
-      renderEssentials();
       renderScript();
       renderBuilder();
+      renderEssentials();
+      renderDictionary();
+      renderStories();
       nextQuiz();
     });
   </script>
